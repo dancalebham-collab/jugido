@@ -55,7 +55,8 @@ footer{text-align:center;margin-top:36px}
 #scene{position:absolute;left:0;right:0;top:-25%;height:150%;background-repeat:repeat-x;background-size:auto 100%}
 #cam{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
 #enc.cam #cam{display:block}#enc.cam #scene{display:none}
-#enc .vig{position:absolute;inset:0;background:radial-gradient(closest-side,transparent 55%,#0008);pointer-events:none}
+#enc .vig{position:absolute;inset:0;background:radial-gradient(closest-side,transparent 70%,#0004);pointer-events:none}
+#enc.cam .vig{background:linear-gradient(#0006,transparent 18%,transparent 82%,#0005)}
 .hud{position:absolute;left:0;right:0;top:0;padding:calc(12px + env(safe-area-inset-top)) 14px 12px;display:flex;align-items:center;gap:10px;background:linear-gradient(#000a,#0000);z-index:3}
 .hud .lab{flex:1;font-weight:700;text-shadow:0 1px 6px #000}
 .hud .tag{font-size:13px;padding:3px 10px;border-radius:99px;background:#ffffff26}
@@ -68,6 +69,9 @@ footer{text-align:center;margin-top:36px}
 #gem .rays.b{width:300%;animation-duration:9s;animation-direction:reverse;background:repeating-conic-gradient(#fff6 0 2deg,transparent 2deg 24deg)}
 #gem .halo{position:absolute;left:50%;top:50%;width:190%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 75%,transparent),transparent);animation:pulse 1.8s ease-in-out infinite;pointer-events:none;mix-blend-mode:screen}
 #gem .in{position:absolute;inset:0}
+#gem .shd{position:absolute;left:18%;right:18%;bottom:-26%;height:12%;border-radius:50%;background:radial-gradient(closest-side,#000a,transparent);animation:shd 3.2s ease-in-out infinite;pointer-events:none}
+#enc:not(.cam) #gem .shd{display:none}#gem.pop .shd{display:none}
+@keyframes shd{0%,100%{transform:scaleX(1);opacity:.8}50%{transform:scaleX(.75);opacity:.5}}
 #gem.arrive .in{animation:arrive 1.5s cubic-bezier(.2,1.4,.4,1) both}
 #gem .crys{width:100%;height:100%;display:block;animation:sway 3.2s ease-in-out infinite;filter:drop-shadow(0 0 12px var(--c)) drop-shadow(0 0 36px var(--c))}
 #gem.hold .crys{animation-duration:.5s}
@@ -139,6 +143,14 @@ footer{text-align:center;margin-top:36px}
 @media(max-width:520px){.how{grid-template-columns:minmax(0,1fr)}.how div{display:flex;gap:10px;text-align:left;align-items:baseline}}
 .btn.big{font-size:20px;min-height:58px;padding:12px 40px}
 .chip{margin-top:12px;background:#ffffff14;border:1px solid var(--line);color:var(--ink);font:inherit;font-size:15px;border-radius:99px;min-height:44px;padding:6px 16px;cursor:pointer}
+.tno{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.tno button{font:inherit;font-size:20px;font-weight:700;min-height:56px;border-radius:14px;border:2px solid var(--line);background:#0003;color:var(--ink);cursor:pointer}
+.tno button.on{background:var(--gold);color:#2b1500;border-color:var(--gold)}
+.warn2{color:#ff8fa8;min-height:1.2em}
+.pbox{--c:#fff;text-align:center;border:3px solid var(--c);box-shadow:0 0 40px color-mix(in srgb,var(--c) 50%,transparent)}
+.pbox .big{font:800 64px/1 "Nanum Myeongjo",serif;color:var(--gold);margin:4px 0}
+.pbox svg{width:min(60vw,220px);height:auto;margin:auto;display:block}
+.pbox .code{font-size:15px;color:var(--mut)}.pbox .code b{font-size:26px;color:var(--ink);letter-spacing:.08em}
 #team input{font:inherit;font-size:18px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:#0004;color:var(--ink);width:100%}
 #scanUI{position:absolute;inset:0;display:none;pointer-events:none;z-index:2}
 #enc.scan #scanUI{display:block}
@@ -203,7 +215,7 @@ footer{text-align:center;margin-top:36px}
   <div class="vig"></div>
   <div id="beam"></div>
   <div class="hud"><span class="lab" id="elab"></span><span class="tag" id="etag"></span><button class="x" id="eClose" aria-label="닫기">✕</button></div>
-  <div id="gem"><div class="rays"></div><div class="rays b"></div><div class="halo"></div><div class="in" id="gemIn"></div>
+  <div id="gem"><div class="rays"></div><div class="rays b"></div><div class="halo"></div><div class="shd"></div><div class="in" id="gemIn"></div>
     <svg id="ring" viewBox="-60 -60 120 120"><circle r="52" stroke="#ffffff30" stroke-width="3"/><circle id="ringP" r="52" stroke="#fff" stroke-width="5" stroke-dasharray="0 400" transform="rotate(-90)"/></svg>
   </div>
   <div id="arrow"><div></div><svg viewBox="0 0 64 64"><path d="M26 18l16 14-16 14" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
@@ -225,11 +237,15 @@ footer{text-align:center;margin-top:36px}
 </section>
 
 <section id="team" class="ov panel"><form class="box" id="teamForm">
-  <h3>우리 조 이름은?</h3>
-  <p>완성 화면에 조 이름이 함께 나와요.</p>
-  <input id="teamIn" maxlength="16" placeholder="예: 3조, 빛나는 조" autocomplete="off">
+  <h3>우리는 몇 조?</h3>
+  <div class="tno" id="tnoBox"></div>
+  <p>조 별명도 있으면 적어 주세요. (안 적어도 돼요)</p>
+  <input id="teamIn" maxlength="16" placeholder="예: 빛나는 조" autocomplete="off">
+  <p class="warn2" id="tnoWarn"></p>
   <button class="btn" type="submit">시작하기</button>
 </form></section>
+
+<section id="pass" class="ov panel"><div class="box pbox" id="passBox"></div></section>
 
 <section id="tp" class="ov panel"><div class="box">
   <h3>선생님용 설정</h3>
@@ -281,11 +297,13 @@ const SYM={
 };
 const KEY='jugido-light-v1';
 const $=s=>document.querySelector(s);
-let st={got:[],done:{},fin:false,demo:false,finAt:'',team:''};
+let st={got:[],done:{},fin:false,demo:false,finAt:'',team:'',tno:0,recv:{}};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.got))st=Object.assign(st,s)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const inFrame=(()=>{try{return self!==top}catch(e){return true}})();
 const demo=()=>inFrame||st.demo;
+const tName=()=>st.tno?`${st.tno}조${st.team?' '+st.team:''}`:(st.team||'우리 조');
+const pcode=(t,p)=>((t*37+p*53+11)%900)+100;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* ====== 색 계산 ====== */
@@ -336,24 +354,27 @@ function render(fresh){
  $('#rose').innerHTML=roseSVG('h',i=>got(i)?1:0,st.got.length===8);
  $('#prog').innerHTML=P.map((p,i)=>`<i class="${got(i)?'on':''}" style="--c:${p.c}"></i>`).join('');
  $('#goBtn').textContent=st.got.length===8?'완성된 주기도문 보기':st.got.length?'계속 탐색하기':'탐색 시작';
- $('#teamChip').textContent=st.team?`${st.team} · 이름 바꾸기`:'우리 조 이름 정하기';
+ $('#teamChip').textContent=st.tno?`${st.tno}조${st.team?' '+st.team:''} · 바꾸기`:'우리 조 정하기';
  $('#modeNote').textContent=demo()?'체험 모드: 카메라 없이 "여기서 찾기"를 눌러 바로 해 볼 수 있어요.':'"탐색 시작"을 누르고, 장소에 붙은 스테인드글라스 그림을 화면에 비춰 보세요.';
  $('#list').innerHTML=P.map((p,i)=>{const g=got(i);return `<div class="pl${g?' got':''}" style="--c:${p.c}">
   ${gemSVG(g?p.c:'#4a3870','m'+i,g?p.sym:'')}
   <div><b>조각 ${i+1} · ${esc(p.place)}</b><span>${esc(g?p.t:'힌트: '+p.hint)}</span>
-  ${g?`<button class="btn sm ghost" data-see="${i}">카드 다시 보기</button>`:demo()?`<button class="btn sm" data-go="${i}">여기서 찾기</button>`:''}</div></div>`}).join('');
+  ${g?(st.tno&&!(st.recv||{})[i]?`<button class="btn sm" data-pass="${i}">유리 조각 받기</button> `:'')+`<button class="btn sm ghost" data-see="${i}">카드 다시 보기</button>`:demo()?`<button class="btn sm" data-go="${i}">여기서 찾기</button>`:''}</div></div>`}).join('');
  if(fresh!=null){const el=$(`#rose .pt[data-i="${fresh}"]`);if(el){el.classList.add('fresh');setTimeout(()=>{const r=el.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,P[fresh].c,.45)},250)}}
 }
-$('#list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.go)openEnc(+b.dataset.go);if(b.dataset.see)showCard(+b.dataset.see,true)});
+$('#list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.go)openEnc(+b.dataset.go);if(b.dataset.see)showCard(+b.dataset.see,true);if(b.dataset.pass)showPass(+b.dataset.pass,false)});
 $('#goBtn').addEventListener('click',()=>{
  if(st.got.length===8)return finale();
  if(inFrame){toast('미리보기에서는 카메라를 쓸 수 없어요. 아래 "여기서 찾기"로 체험해 보세요');$('#places').scrollIntoView({behavior:'smooth'});return}
- askTeam(openScan);
+ reqOri();askTeam(openScan);
 });
 let teamNext=null;
-function askTeam(next){if(st.team&&next)return next();teamNext=next||null;$('#teamIn').value=st.team||'';$('#team').classList.add('on');setTimeout(()=>{try{$('#teamIn').focus()}catch(e){}},50)}
+let tnoPick=0;
+function tnoRender(){$('#tnoBox').innerHTML=[1,2,3,4,5].map(n=>`<button type="button" data-n="${n}" class="${tnoPick===n?'on':''}">${n}조</button>`).join('')}
+$('#tnoBox').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tnoPick=+b.dataset.n;$('#tnoWarn').textContent='';tnoRender()});
+function askTeam(next){if(st.tno&&next)return next();teamNext=next||null;tnoPick=st.tno||0;tnoRender();$('#tnoWarn').textContent='';$('#teamIn').value=st.team||'';$('#team').classList.add('on');setTimeout(()=>{try{$('#teamIn').focus()}catch(e){}},50)}
 $('#teamChip').addEventListener('click',()=>askTeam(null));
-$('#teamForm').addEventListener('submit',e=>{e.preventDefault();st.team=$('#teamIn').value.trim().slice(0,16);save();$('#team').classList.remove('on');render();const n=teamNext;teamNext=null;if(n)n()});
+$('#teamForm').addEventListener('submit',e=>{e.preventDefault();if(!tnoPick){$('#tnoWarn').textContent='몇 조인지 먼저 골라 주세요';return}st.tno=tnoPick;st.team=$('#teamIn').value.trim().slice(0,16);save();$('#team').classList.remove('on');render();const n=teamNext;teamNext=null;if(n)n()});
 
 /* ====== 소리 ====== */
 let AC=null,hum=null;
@@ -433,11 +454,12 @@ function openEnc(i,from){
  const p=P[i];mode='enc';enc.classList.remove('scan');
  const K=W/55;
  E={i,p,ty:from?(from.x-W/2)/K:(Math.random()<.5?-1:1)*R(22,36),tp:from?(H*.47-from.y)/K:R(-4,10),dv:0,dp:0,o0:null,prog:0,hold:false,ph:'wait',t:0,px:0,py:0,drag:null,gx:0,gy:0,last:0};
+ if(from){const sd=E.ty>0?-1:1;E.fl={t:0,a:E.ty,b:E.tp,c:E.ty+sd*R(9,14),d:E.tp+R(5,9)}}
  gem.style.setProperty('--c',p.c);arrow.style.setProperty('--c',p.c);
  $('#gemIn').innerHTML=gemSVG(p.c,'e',p.sym);
  gem.className='';$('#safe').classList.remove('on');ringP.setAttribute('stroke',mix(p.c,'#ffffff',.5));
  $('#elab').textContent=`조각 ${i+1} · ${p.place}`;if(!enc.classList.contains('cam'))$('#etag').textContent='교회 안 둘러보기';
- setTip(from?'빛 조각 발견! 멈춰 서서 꾹 눌러 붙잡으세요':'어디선가 빛이 느껴져요…');
+ setTip(from?'빛 조각이 그림에서 날아올랐어요! 멈춰 서서 꾹 눌러 붙잡으세요':'어디선가 빛이 느껴져요…');
  enc.classList.add('on');document.body.style.overflow='hidden';
  const needPerm=matchMedia('(pointer:coarse)').matches&&typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function';
  $('#oriBtn').style.display=needPerm&&!oriOK?'block':'none';
@@ -513,7 +535,7 @@ async function openScan(){
  ac();E=null;mode='scan';
  gem.className='';arrow.style.display='none';$('#gemIn').innerHTML='';
  enc.classList.add('on','scan');document.body.style.overflow='hidden';
- $('#elab').textContent=st.team?`${st.team} · 빛 조각 탐색`:'빛 조각 탐색';$('#etag').textContent='AR 카메라';
+ $('#elab').textContent=`${tName()} · 빛 조각 탐색`;$('#etag').textContent='AR 카메라';
  $('#sdots').innerHTML=P.map((p,i)=>`<i class="${st.got.includes(i)?'on':''}" style="--c:${p.c}"></i>`).join('');
  $('#oriBtn').style.display='none';
  setTip('');tip.style.opacity=0;sstat('카메라를 켜는 중…');
@@ -526,6 +548,7 @@ async function openScan(){
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&enc.classList.contains('on'))closeEnc()});
 $('#eClose').addEventListener('click',closeEnc);
+function reqOri(){try{if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function')DeviceOrientationEvent.requestPermission().catch(()=>{})}catch(e){}}
 $('#oriBtn').addEventListener('click',()=>{try{DeviceOrientationEvent.requestPermission().then(r=>{if(r==='granted'){$('#oriBtn').style.display='none';if(E)E.o0=null}}).catch(()=>{})}catch(e){}});
 
 gem.addEventListener('pointerdown',e=>{if(!E||E.ph!=='seek')return;e.preventDefault();e.stopPropagation();ac();E.hold=true;E.px=e.clientX;E.py=e.clientY;gem.classList.add('hold');humOn();buzz(20);try{gem.setPointerCapture(e.pointerId)}catch(_){}});
@@ -543,6 +566,7 @@ function stepEnc(dt,now){
  if(E.ph==='wait'||E.ph==='done')return;
  const gs=gem.offsetWidth,amp=12+E.prog*34,sh=E.hold?E.prog*7:0;
  const fx=Math.sin(E.t*1.3)*amp+Math.sin(E.t*3.1)*amp*.3+R(-sh,sh),fy=Math.cos(E.t*.9)*amp*.6+Math.sin(E.t*2.3)*amp*.3+R(-sh,sh);
+ if(E.fl&&E.fl.t<1){E.fl.t=Math.min(1,E.fl.t+dt/1.4);const e=1-Math.pow(1-E.fl.t,3);E.ty=E.fl.a+(E.fl.c-E.fl.a)*e;E.tp=E.fl.b+(E.fl.d-E.fl.b)*e+Math.sin(E.fl.t*Math.PI)*6;if(E.gx)for(let k=0;k<4;k++)add({k:k%2?'t':'d',x:E.gx+R(-12,12),y:E.gy+R(-12,12),vx:R(-30,30),vy:R(-30,30),dr:.95,g:0,l:R(.5,1.1),m:1.1,z:R(8,20),r:0,vr:R(-3,3),c:k%2?'#ffffff':E.p.c})}
  const gx=W/2+(E.ty-V)*K+fx,gy=H*.47-(E.tp-Vp)*K+fy;E.gx=gx;E.gy=gy;
  gem.style.transform=`translate(${(gx-gs/2).toFixed(1)}px,${(gy-gs*.6).toFixed(1)}px)`;
  const off=gx<-gs*.3||gx>W+gs*.3||gy<-gs*.3||gy>H+gs*.3,near=Math.abs(gx-W/2)<W*.42&&Math.abs(gy-H/2)<H*.42;
@@ -583,8 +607,34 @@ function showCard(i,review){
  c.style.animation='none';void c.offsetWidth;c.style.animation='';
  $('#cardov').classList.add('on');$('#cardov').scrollTop=0;
  $('#misBtn').addEventListener('click',e=>{st.done[i]=1;save();const b=e.currentTarget;b.classList.add('done');b.textContent='미션 완료!';const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,'#2fd08a',.3);ping(1319)});
- $('#cardOk').addEventListener('click',()=>{$('#cardov').classList.remove('on');closeEnc();render(cardFresh);if(cardFresh!=null){$('#rose').scrollIntoView({behavior:'smooth',block:'center'});if(st.got.length===8&&!st.fin)setTimeout(finale,1800)}});
+ $('#cardOk').addEventListener('click',()=>{$('#cardov').classList.remove('on');closeEnc();if(cardFresh!=null&&st.tno&&!(st.recv||{})[cardFresh]){showPass(cardFresh,true);return}afterCard(cardFresh)});
 }
+
+/* ====== 유리 조각 받기 ====== */
+function afterCard(cf){render(cf);if(cf!=null){$('#rose').scrollIntoView({behavior:'smooth',block:'center'});if(st.got.length===8&&!st.fin)setTimeout(finale,1800)}}
+
+function bandSVG(k,c){
+ const pt=(r,a)=>{a=a*Math.PI/180;return[(r*Math.sin(a)).toFixed(1),(-r*Math.cos(a)).toFixed(1)]};
+ let g='';for(let j=0;j<5;j++){const r0=125+j*52+6,r1=125+(j+1)*52-6,h=17.5,[a,b]=pt(r1,-h),[cc,d]=pt(r1,h),[e,f]=pt(r0,h),[gg,hh]=pt(r0,-h);
+  g+=`<path d="M${a} ${b}A${r1} ${r1} 0 0 1 ${cc} ${d}L${e} ${f}A${r0} ${r0} 0 0 0 ${gg} ${hh}Z" fill="${j===k?c:'#ffffff14'}" stroke="${j===k?'#fff':'#ffffff30'}" stroke-width="3"/>`;
+  const [tx,ty]=pt((r0+r1)/2,0);g+=`<text x="${tx}" y="${+ty+8}" text-anchor="middle" font-size="24" font-weight="800" fill="${j===k?'#120820':'#ffffff55'}">${j+1}조</text>`}
+ return `<svg viewBox="-150 -400 300 290">${g}</svg>`;
+}
+let passFresh=null;
+function showPass(i,fresh){
+ const p=P[i],t=st.tno;passFresh=fresh?i:null;
+ const b=$('#passBox');b.style.setProperty('--c',p.c);
+ b.innerHTML=`<p>이 화면을 <b>${esc(p.place)}</b> 선생님께 보여 주세요</p>
+ <div class="big">${t}조</div><p>${i+1}번 꽃잎 · ${esc(p.place)} 조각</p>
+ ${bandSVG(t-1,p.c)}
+ <p class="code">확인 번호 <b>${pcode(t,i+1)}</b></p>
+ <p>선생님께 진짜 유리 조각을 받아요. 마지막 날 본당 장미창에 끼워요!</p>
+ <button class="btn" id="passOk">조각을 받았어요</button><button class="btn ghost" id="passLater">나중에 받을게요</button>`;
+ $('#pass').classList.add('on');
+ $('#passOk').addEventListener('click',()=>{st.recv=st.recv||{};st.recv[i]=1;save();closePass()});
+ $('#passLater').addEventListener('click',closePass);
+}
+function closePass(){$('#pass').classList.remove('on');const f=passFresh;passFresh=null;if(f!=null)afterCard(f);else render()}
 
 /* ====== 완성 ====== */
 let finT=[];
@@ -598,7 +648,7 @@ function finale(){
  P.forEach((p,i)=>T(()=>{const el=$(`#rose2 .pt[data-i="${i}"]`);el.classList.remove('dim');const r=el.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,p.c,.35);$('#lines').children[i].classList.add('on');tone([523,587,659,698,784,880,988,1047][i],0,1.4,'triangle',.1)},700+i*1000));
  T(()=>{$('#rose2').innerHTML=roseSVG('f',()=>1,true);const r=$('#rose2').getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,'#ffd23f',1.5);chime();buzz([60,60,200]);$('#amen').classList.add('on');
   if(!st.fin){st.fin=true;const d=new Date();st.finAt=`${d.getMonth()+1}월 ${d.getDate()}일 ${d.getHours()}시 ${String(d.getMinutes()).padStart(2,'0')}분`;save()}
-  $('#stamp').textContent=`${st.team?st.team+' · ':''}${st.finAt||''} 주기도문 완성! 이 화면을 선생님께 보여 주세요.`;$('#stamp').classList.add('on');
+  $('#stamp').textContent=`${tName()} · ${st.finAt||''} 주기도문 완성! 이 화면을 선생님께 보여 주세요.`;$('#stamp').classList.add('on');
   for(let k=0;k<22;k++)T(()=>fw(R(W*.1,W*.9),R(H*.1,H*.55),P[k%8].c),300+k*330);
   $('#amen').scrollIntoView({behavior:'smooth',block:'center'});
  },700+8*1000+300);
@@ -613,7 +663,7 @@ $('#tOpen').addEventListener('click',()=>{resetArm=false;tpRender();tp.classList
 $('#tClose').addEventListener('click',()=>tp.classList.remove('on'));
 $('#tDemo').addEventListener('click',()=>{if(inFrame)return;st.demo=!st.demo;save();tpRender();render()});
 $('#tFin').addEventListener('click',()=>{tp.classList.remove('on');finale()});
-$('#tReset').addEventListener('click',()=>{if(!resetArm){resetArm=true;tpRender();return}st={got:[],done:{},fin:false,demo:st.demo,finAt:'',team:''};save();resetArm=false;tpRender();render();toast('진행 기록을 지웠어요')});
+$('#tReset').addEventListener('click',()=>{if(!resetArm){resetArm=true;tpRender();return}st={got:[],done:{},fin:false,demo:st.demo,finAt:'',team:'',tno:0,recv:{}};save();resetArm=false;tpRender();render();toast('진행 기록을 지웠어요')});
 $('#tQr').addEventListener('click',()=>{tp.classList.remove('on');openQR()});
 
 let qrLib=null;
