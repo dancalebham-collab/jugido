@@ -35,6 +35,8 @@ h1{font:800 clamp(34px,8vw,52px)/1.08 "Nanum Myeongjo",serif;margin:6px 0 10px;t
 .how div{background:#ffffff0c;border-radius:16px;padding:12px;text-align:center;font-size:15px;color:var(--mut)}
 .how b{display:block;color:var(--ink);font-size:16px;flex:none;white-space:nowrap}
 h2{font:800 26px/1.2 "Nanum Myeongjo",serif;margin:34px 0 12px}
+.pl.lock{opacity:.55}.pl .lk{font-size:30px;text-align:center}.pl.now{border-color:var(--c);box-shadow:0 0 18px color-mix(in srgb,var(--c) 45%,transparent)}.pl.gold{--c:#ffc61a;border-color:#ffc61a;background:linear-gradient(135deg,#3b2a05,#1c0e33)}
+.pl .rid{display:block;margin-top:3px}.pl .rid.more{color:#ffe08a;font-size:.93em}.pl .rid+.btn{margin-top:6px}
 .places{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
 .pl{--c:#4a3870;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;grid-template-columns:54px minmax(0,1fr);gap:12px;align-items:center}
 .pl svg{width:54px;height:65px;overflow:visible}
@@ -112,17 +114,18 @@ body.pr #prBar{display:block}
 .cdl{position:relative;width:min(48vw,26vh);aspect-ratio:1/2}.cdl svg#cdl{width:100%;height:100%;overflow:visible}
 .cdl .gring{inset:15% -45% 25%;width:190%;height:60%}
 .tm{font:800 44px/1 "Nanum Myeongjo",serif}.tm.sm{font-size:22px;color:var(--mut)}
-.ph{position:relative;width:min(84vw,44vh);aspect-ratio:3/4;border-radius:20px;overflow:hidden;background:#000;border:3px solid var(--c)}
-.ph video,.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ph video.mir{transform:scaleX(-1)}
-.ph img{opacity:0;transition:opacity .4s}.ph img.on{opacity:1}
-.ph .shp{position:absolute;inset:12%;width:76%;height:76%;opacity:.85;filter:drop-shadow(0 0 6px var(--c))}
-.ph.nocam{background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 40%,#1c0e33),#0d0619)}
+.gph{position:relative;width:min(84vw,44vh);aspect-ratio:3/4;border-radius:20px;overflow:hidden;background:#000;border:3px solid var(--c)}
+.gph video,.gph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.gph video.mir{transform:scaleX(-1)}
+.gph img{opacity:0;transition:opacity .4s}.gph img.on{opacity:1}
+.gph .shp{position:absolute;inset:12%;width:76%;height:76%;opacity:.85;filter:drop-shadow(0 0 6px var(--c))}
+.gph.nocam{background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 40%,#1c0e33),#0d0619)}
 .cnt{position:absolute;inset:0;display:grid;place-items:center;font:800 120px/1 "Nanum Myeongjo",serif;color:#fff;text-shadow:0 0 30px var(--c);pointer-events:none}
 .cnt.go{animation:ch .7s ease-out}
 .row2{display:flex;gap:10px}
 .ans{min-height:3.2em;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;font:800 24px/1.4 "Nanum Myeongjo",serif;max-width:24em}
 .ans span{animation:ch .5s both;text-shadow:0 0 14px var(--c)}
 .chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:26em}
+.chips.big{flex:1;flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;overflow-y:auto;touch-action:pan-y;min-height:0;max-width:none;width:min(100%,440px)}.chips.big .chip2{font-size:15px;min-height:44px;padding:6px 12px;line-height:1.35;text-align:left;width:100%}.chips.big .chip2.ok{opacity:.55}
 .chip2{font:700 20px "Gowun Dodum",sans-serif;min-height:56px;padding:8px 18px;border-radius:16px;border:2px solid var(--c);background:#ffffff12;color:#fff;cursor:pointer}
 .chip2.ok{opacity:.25}.chip2.no{animation:shake .4s}
 @keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
@@ -176,6 +179,14 @@ body.pr #prBar{display:block}
 #qrv .row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
 #qrv .btn.ghost{color:#1b1030;border-color:#bfb2d6}
 #qrv .warn{background:#fff2c4;border-radius:12px;padding:10px 14px;font-size:15px}
+#nope{position:fixed;left:50%;top:50%;translate:-50% -50%;scale:.6;opacity:0;pointer-events:none;z-index:58;width:min(86vw,360px);background:radial-gradient(circle at 50% 0,#3a3346,#14101c);border:2px solid #8a8296;border-radius:22px;padding:18px 18px 14px;text-align:center;color:#eee;box-shadow:0 10px 40px #000a;transition:scale .35s cubic-bezier(.3,1.6,.5,1),opacity .25s}
+#nope.on{scale:1;opacity:1;pointer-events:auto;animation:nshake .5s .1s}
+#nope .nx{font-size:44px;line-height:1;color:#ff6b7d;text-shadow:0 0 18px #ff6b7d88}
+#nope b{display:block;font-size:24px;margin:6px 0 4px}
+#nope p{margin:4px 0;font-size:15px}
+#nope .rq{color:#ffe08a;font-size:14px}
+#nope small{opacity:.6;font-size:12px}
+@keyframes nshake{20%{translate:-53% -50%}40%{translate:-47% -50%}60%{translate:-52% -50%}80%{translate:-48% -50%}}
 #toast{position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top));translate:-50% -150%;background:#000c;color:#fff;padding:12px 20px;border-radius:99px;z-index:60;transition:translate .4s;font-weight:700;max-width:92vw;text-align:center}
 #toast.on{translate:-50% 0}
 @media(max-width:520px){.how{grid-template-columns:minmax(0,1fr)}.how div{display:flex;gap:10px;text-align:left;align-items:baseline}}
@@ -213,6 +224,7 @@ body.pr #prBar{display:block}
 .poster .ph span{font:800 clamp(18px,4vw,26px) "Nanum Myeongjo",serif}
 .poster .ph b{font:800 clamp(30px,7vw,48px)/1 "Nanum Myeongjo",serif;color:var(--c);-webkit-text-stroke:1.5px #120820}
 .poster .art{width:100%;aspect-ratio:1;display:block}
+.poster{position:relative}.poster .pid{position:absolute;right:10px;bottom:4px;font-size:9px;color:#bbb;letter-spacing:.5px}
 .poster .pf{display:grid;grid-template-columns:minmax(0,1fr) 26%;gap:14px;align-items:center}
 .poster .pf b{display:block;font:800 clamp(22px,5vw,32px)/1.2 "Nanum Myeongjo",serif}
 .poster .pf p{margin:4px 0 0;font-size:clamp(13px,2.6vw,16px);line-height:1.45}
@@ -260,6 +272,7 @@ body.pr #prBar{display:block}
   <div id="arrow"><div></div><svg viewBox="0 0 64 64"><path d="M26 18l16 14-16 14" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   <button class="btn sm" id="oriBtn">기울여서 찾기 켜기</button>
   <div id="scanUI"><div class="frame"><i></i><i></i><i></i><i></i><div class="sweep"></div></div><div id="sstat"></div><div class="sdots" id="sdots"></div></div>
+  <div id="nope" role="alert"></div>
   <div id="safe"><b>잠깐!</b>걸을 때는 화면 말고 앞을 봐요.<br>그림 앞에서는 멈춰 서서 비춰요.</div>
   <div id="tip"></div>
   <div id="flash"></div>
@@ -298,6 +311,7 @@ body.pr #prBar{display:block}
   <button class="btn ghost" id="tPr"></button>
   <button class="btn ghost" id="tDemo"></button>
   <button class="btn ghost" id="tFin">완성 화면 미리보기</button>
+  <button class="btn ghost" id="tHw"></button>
   <button class="btn ghost" id="tReset">이 기기의 진행 초기화</button>
   <button class="btn ghost" id="tClose">닫기</button>
 </div></section>
@@ -305,7 +319,7 @@ body.pr #prBar{display:block}
 <section id="qrv" class="ov"><div class="in">
   <div class="noprint">
     <h3>포스터 인쇄용</h3>
-    <p>장소마다 붙일 포스터 여덟 장이에요. 가운데 그림을 게임 화면에 비추면 빛 조각이 솟아오르고, 그림 인식이 잘 안 될 때는 아래 작은 QR을 비추면 돼요.</p>
+    <p>1~8쪽은 <b>진짜 포스터</b>(장소마다 한 장), 9~16쪽은 <b>가짜 포스터</b>, 17쪽은 <b>숨은 황금 조각</b> 포스터예요. 가짜 포스터는 여러 장 뽑아 아무 곳에나 붙여도 돼요. 비추면 "여기가 아니에요!"가 나와요. 오른쪽 아래 작은 관리 번호로 구별해요(선생님 안내서 참고). 가운데 그림을 게임 화면에 비추면 빛 조각이 솟아오르고, 그림 인식이 잘 안 될 때는 아래 작은 QR을 비추면 돼요.</p>
     <label for="qbase">게임 주소 (QR에 들어가요)</label>
     <input id="qbase" type="url" placeholder="https://아이디.github.io/jugido/" autocomplete="off">
     <div class="row"><button class="btn" id="qMake">포스터 만들기</button><button class="btn ghost" id="qPrint">인쇄하기</button><button class="btn ghost" id="qClose">닫기</button></div>
@@ -321,14 +335,14 @@ body.pr #prBar{display:block}
 {
 /* ====== 내용: 장소·힌트·미션은 여기서 바꾸면 됩니다 ====== */
 const P=[
- {t:'하늘에 계신 우리 아버지여',place:'자모실',hint:'엄마 아빠가 아기와 함께 예배드리는 방',c:'#3d7bff',sym:'star',mean:'부모님이 아기를 품에 안아 돌보듯, 하나님은 우리를 사랑으로 돌보시는 아버지예요.',mis:'부모님이나 선생님께 "사랑해요" 하고 말하거나 손하트 보내기',code:'sky7q'},
- {t:'이름이 거룩히 여김을 받으시오며',place:'소예배실',hint:'본당보다 작은, 아늑한 예배실',c:'#f0306a',sym:'flame',mean:'하나님의 이름을 가장 소중하고 귀하게 여기며 살겠다는 고백이에요.',mis:'조원이 돌아가며 하나님을 부르는 이름 하나씩 말하기 (아버지, 목자, 왕…)',code:'nm3qx'},
- {t:'나라이 임하옵시며',place:'킨더커뮤니티 예배실',hint:'가장 어린 동생들이 예배드리는 곳',c:'#19c48a',sym:'crown',mean:'예수님은 하나님 나라가 어린아이 같은 사람의 것이라고 하셨어요. 그 나라가 온 세상에 오기를 바라는 기도예요.',mis:'어린 동생들을 위해 조원 모두가 한 문장씩 기도하기',code:'kd4xr'},
- {t:'뜻이 하늘에서 이룬 것 같이 땅에서도 이루어지이다',place:'세미나실',hint:'함께 모여 배우고 이야기 나누는 방',c:'#9a6bff',sym:'arch',mean:'내 뜻보다 하나님의 좋은 뜻이 먼저 이루어지기를 구하는 마음이에요.',mis:'30초 동안 다 같이 눈을 감고 조용히 기도하기',code:'wl8hm'},
- {t:'오늘날 우리에게 일용할 양식을 주옵시고',place:'식당',hint:'맛있는 냄새가 나는 곳',c:'#ff9a1f',sym:'bread',mean:'오늘 필요한 것을 채워 주시는 하나님을 믿고 감사하는 기도예요.',mis:'오늘 감사한 음식 한 가지씩 말하고, 식사를 준비해 주시는 분들께 감사 인사하기',code:'br5nt'},
- {t:'우리가 우리에게 죄 지은 자를 사하여 준 것 같이 우리 죄를 사하여 주옵시고',place:'키즈커뮤니티실',hint:'초등부 친구들이 함께 모이는 방',c:'#ff5fae',sym:'heart',mean:'하나님께 용서받은 것처럼, 우리도 서로 용서하며 살자는 약속이에요.',mis:'조원끼리 서로 눈을 보며 "축복해요!" 하고 인사하기',code:'fg2vw'},
- {t:'우리를 시험에 들게 하지 마옵시고 다만 악에서 구하옵소서',place:'로뎀나무실',hint:'지친 엘리야가 쉬어 갔던 나무 이름을 가진 방',c:'#14c3e6',sym:'shield',mean:'로뎀나무 아래 지친 엘리야를 하나님이 돌보셨듯, 나쁜 길로 가지 않도록 우리를 지켜 주시기를 구하는 기도예요.',mis:'조원 한 명씩 "지켜 주세요" 하고 기도하고 싶은 사람의 이름 말하기',code:'sd6kp'},
- {t:'대개 나라와 권세와 영광이 아버지께 영원히 있사옵나이다',place:'본당',hint:'온 교회가 함께 예배드리는 가장 큰 곳',c:'#ffd23f',sym:'sun',mean:'모든 영광을 하나님께 돌려 드리는 찬양의 고백이에요. "아멘"은 "정말 그렇습니다!"라는 뜻이에요.',mis:'좋아하는 찬양 한 소절을 조원 모두 함께 부르기',code:'gl9az'}
+ {t:'하늘에 계신 우리 아버지여',place:'자모실',hint:["가장 어린 예배자들이 엄마 아빠 품에 안겨 예배드리는 곳을 찾아요.", "유리창 너머로 예배를 함께 드리고, 아기가 울어도 괜찮은 방이에요.", "이름에 '아이(子)'와 '엄마(母)'가 들어 있어요."],c:'#3d7bff',sym:'star',mean:'부모님이 아기를 품에 안아 돌보듯, 하나님은 우리를 사랑으로 돌보시는 아버지예요.',mis:'부모님이나 선생님께 "사랑해요" 하고 말하거나 손하트 보내기',code:'sky7q'},
+ {t:'이름이 거룩히 여김을 받으시오며',place:'소예배실',hint:["큰 예배당에게는 작은 동생이 있어요. 그 동생을 찾아요.", "큰 예배당보다 작지만, 여기에도 의자와 강대상이 있어요.", "이름의 첫 글자는 '작을 소(小)'예요."],c:'#f0306a',sym:'flame',mean:'하나님의 이름을 가장 소중하고 귀하게 여기며 살겠다는 고백이에요.',mis:'조원이 돌아가며 하나님을 부르는 이름 하나씩 말하기 (아버지, 목자, 왕…)',code:'nm3qx'},
+ {t:'나라이 임하옵시며',place:'킨더커뮤니티 예배실',hint:["예수님이 \"하나님 나라는 이런 사람의 것\"이라고 하신 그 주인공들이 예배하는 곳이에요. (마가복음 10:14)", "초등부보다 어린 동생들이 예배드리는 곳이에요.", "독일어로 '어린이'를 뜻하는 낱말(Kinder)이 이름에 들어 있어요."],c:'#19c48a',sym:'crown',mean:'예수님은 하나님 나라가 어린아이 같은 사람의 것이라고 하셨어요. 그 나라가 온 세상에 오기를 바라는 기도예요.',mis:'어린 동생들을 위해 조원 모두가 한 문장씩 기도하기',code:'kd4xr'},
+ {t:'뜻이 하늘에서 이룬 것 같이 땅에서도 이루어지이다',place:'세미나실',hint:["책상에 둘러앉아 배우고, 생각을 나누는 곳을 찾아요.", "어른들이 모여 공부하거나 회의할 때 자주 쓰는 방이에요.", "이름이 '세'로 시작해서 '실'로 끝나요."],c:'#9a6bff',sym:'arch',mean:'내 뜻보다 하나님의 좋은 뜻이 먼저 이루어지기를 구하는 마음이에요.',mis:'30초 동안 다 같이 눈을 감고 조용히 기도하기',code:'wl8hm'},
+ {t:'오늘날 우리에게 일용할 양식을 주옵시고',place:'식당',hint:["광야에서 하나님이 날마다 만나를 내려 주셨듯, 우리에게도 날마다 그것이 준비되는 곳이에요.", "예배가 끝나면 맛있는 냄새가 나고, 줄을 서는 곳이에요.", "숟가락과 젓가락이 교회에서 가장 많은 곳!"],c:'#ff9a1f',sym:'bread',mean:'오늘 필요한 것을 채워 주시는 하나님을 믿고 감사하는 기도예요.',mis:'오늘 감사한 음식 한 가지씩 말하고, 식사를 준비해 주시는 분들께 감사 인사하기',code:'br5nt'},
+ {t:'우리가 우리에게 죄 지은 자를 사하여 준 것 같이 우리 죄를 사하여 주옵시고',place:'키즈커뮤니티실',hint:["바로 우리들의 공간이에요. 친구와 다퉜다면 화해하기 좋은 곳!", "초등부 친구들이 함께 모이는 방이에요.", "영어로 'Kids(어린이들) + Community(함께 모임)'예요."],c:'#ff5fae',sym:'heart',mean:'하나님께 용서받은 것처럼, 우리도 서로 용서하며 살자는 약속이에요.',mis:'조원끼리 서로 눈을 보며 "축복해요!" 하고 인사하기',code:'fg2vw'},
+ {t:'우리를 시험에 들게 하지 마옵시고 다만 악에서 구하옵소서',place:'로뎀나무실',hint:["너무 지쳐 쓰러진 엘리야에게 천사가 떡과 물을 가져다준 나무 아래를 찾아요. (열왕기상 19장)", "나무 이름이 붙은 방이에요.", "그 나무 이름은 '로'로 시작해요."],c:'#14c3e6',sym:'shield',mean:'로뎀나무 아래 지친 엘리야를 하나님이 돌보셨듯, 나쁜 길로 가지 않도록 우리를 지켜 주시기를 구하는 기도예요.',mis:'조원 한 명씩 "지켜 주세요" 하고 기도하고 싶은 사람의 이름 말하기',code:'sd6kp'},
+ {t:'대개 나라와 권세와 영광이 아버지께 영원히 있사옵나이다',place:'본당',hint:["온 교회 가족이 다 모여도 넉넉한, 우리 교회에서 가장 큰 예배의 자리예요.", "주일에 가장 많은 사람이 함께 예배드리는 곳이에요.", "강대상과 가장 많은 의자가 있는 곳!"],c:'#ffd23f',sym:'sun',mean:'모든 영광을 하나님께 돌려 드리는 찬양의 고백이에요. "아멘"은 "정말 그렇습니다!"라는 뜻이에요.',mis:'좋아하는 찬양 한 소절을 조원 모두 함께 부르기',code:'gl9az'}
 ];
 const SYM={
  star:'M12 1.5l3 6.8 7.3.7-5.5 4.9 1.6 7.2L12 17.3l-6.4 3.8 1.6-7.2L1.7 9l7.3-.7z',
@@ -343,7 +357,7 @@ const SYM={
 const PR=(()=>{try{return localStorage.getItem('jugido-mode')==='practice'}catch(e){return false}})();
 const KEY=PR?'jugido-practice-v1':'jugido-light-v1';
 const $=s=>document.querySelector(s);
-let st={got:[],done:{},fin:false,demo:false,finAt:'',team:'',tno:0,recv:{}};
+let st={got:[],done:{},fin:false,demo:false,finAt:'',team:'',tno:0,recv:{},hl:{}};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.got))st=Object.assign(st,s)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const inFrame=(()=>{try{return self!==top}catch(e){return true}})();
@@ -395,23 +409,88 @@ function roseSVG(uid,lit,all){
  ${all?`<path d="M-2.6-16h5.2v8.4h8.4v5.2h-8.4V16h-5.2v-18.4h-8.4v-5.2h8.4z" fill="#fff"/>`:`<text y="-2" text-anchor="middle" font-size="18" font-weight="800" font-family="Nanum Myeongjo,serif" fill="#fff">${n}/8</text><text y="13" text-anchor="middle" font-size="7.5" fill="#c9b8e6" font-family="Gowun Dodum,sans-serif">빛 조각</text>`}</g>`;
 }
 
+/* ====== 가짜 포스터 ====== */
+const DC=['qa4ce','mt7ru','vz2kp','hd9fy','ne3ub','tw6jc','pb8lx','ry5dg'];
+/* 조별로 도는 순서 (마지막은 언제나 8번) */
+const ORD={1:[0,1,2,3,4,5,6],2:[3,4,5,6,0,1,2],3:[6,0,1,2,3,4,5],4:[2,3,4,5,6,0,1],5:[5,6,0,1,2,3,4]};
+const order=()=>[...(ORD[st.tno]||ORD[1]),7];
+const curT=()=>order().find(i=>!st.got.includes(i));
+/* 숨은 황금 조각 */
+const GOLD={code:'au7zx',idx:16,c:'#ffc61a',hint:'교회 어딘가, 아무도 눈여겨보지 않는 곳에 금빛 조각이 숨어 있어요. 조 선생님께 "황금 힌트 주세요!"라고 말해 보세요.',word:'"네 보물 있는 그곳에는 네 마음도 있느니라" (마태복음 6:21)'};
+let nopeT;document.body.appendChild($('#nope'));
+function showNope(k,kind){
+ const n=$('#nope'),got=st.got.includes(k),c=curT();
+ const now=c!=null&&!cg(c)?`<p class="rq">지금 풀 수수께끼 (${c+1}번 조각)<br>🔍 ${esc(P[c].hint[0])}</p>`:'';
+ if(kind==='later')n.innerHTML=`<div class="nx" style="color:#ffd23f;text-shadow:0 0 18px #ffd23f88">⏳</div><b>아직 차례가 아니에요!</b><p>${k+1}번 조각은 나중에 찾을 거예요. 이 자리를 기억해 두세요!</p>${now}<small>화면을 누르면 닫혀요</small>`;
+ else if(kind==='gold')n.innerHTML=`<div class="nx" style="color:#ffc61a;text-shadow:0 0 18px #ffc61a">✦</div><b>반짝! 무언가 숨어 있어요</b><p>여덟 조각을 모두 모으고 주기도문을 완성한 뒤에 다시 와요!</p><small>화면을 누르면 닫혀요</small>`;
+ else n.innerHTML=`<div class="nx">✕</div><b>여기가 아니에요!</b><p>${got?`${k+1}번 조각은 이미 찾았어요.`:`${k+1}번 조각은 다른 곳에 숨어 있어요.`}</p>${now}<small>화면을 누르면 닫혀요</small>`;
+ n.style.setProperty('--c',P[k]?P[k].c:GOLD.c);n.classList.remove('on');void n.offsetWidth;n.classList.add('on');
+ if(!kind){tone(220,0,.25,'sawtooth',.05);tone(165,.18,.35,'sawtooth',.05);buzz([80,60,80])}else buzz(40);
+ clearTimeout(nopeT);nopeT=setTimeout(()=>n.classList.remove('on'),4200);
+}
+function nopeAt(k,x,y,kind){
+ const now=performance.now(),key=(kind||'d')+k;
+ if(SC.cool[key]&&now-SC.cool[key]<6000)return;SC.cool[key]=now;
+ if(kind==='later'||kind==='gold'){burst(x,y,kind==='gold'?GOLD.c:P[k].c,.25);rings.push({x,y,r:10,v:500,l:.6,m:.6,w:5,c:'#ffe08a'});ping(880)}
+ else{burst(x,y,'#6b6478',.35);rings.push({x,y,r:10,v:500,l:.6,m:.6,w:5,c:'#8a8296'})}
+ showNope(k,kind);
+}
+
+/* ====== 마지막 관문: 주기도문 완성 ====== */
+function openQuiz(){openGate(8,()=>{st.quiz=1;save();render();setTimeout(finale,300)})}
+/* ====== 숨은 황금 조각 ====== */
+function goldCard(){
+ if(!st.fin)return '';
+ if(st.gold)return `<div class="pl gold">${gemSVG(GOLD.c,'gd','star')}<div><b>숨은 보물 · 황금 조각 발견!</b><span>${esc(GOLD.word)}</span></div></div>`;
+ return `<div class="pl gold"><span class="lk">✨</span><div><b>보너스 · 숨은 황금 조각</b><span class="rid">🔍 ${esc(GOLD.hint)}</span><button class="btn sm" data-gold="1">${demo()||inFrame?'여기서 찾기':'황금 조각 찾으러 가기'}</button></div></div>`;
+}
+function goldFound(x,y){
+ st.gold=Date.now();save();
+ if(mode==='scan'){try{closeEnc()}catch(e){}}
+ for(let k=0;k<6;k++)setTimeout(()=>{burst(x+(Math.random()-.5)*160,y+(Math.random()-.5)*160,k%2?'#ffffff':GOLD.c,.7);rings.push({x,y,r:10,v:900+k*150,l:1,m:1,w:9,c:GOLD.c})},k*180);
+ [784,988,1175,1568,1976].forEach((f,k)=>tone(f,k*.09,.9,'triangle',.08));buzz([40,40,40,40,120]);
+ const n=$('#nope');n.style.setProperty('--c',GOLD.c);
+ n.innerHTML=`<div class="nx" style="color:#ffc61a;text-shadow:0 0 22px #ffc61a;font-size:56px">★</div><b style="color:#ffd84a">숨은 보물 발견!</b><p>황금 조각을 찾았어요!</p><p class="rq">${esc(GOLD.word)}</p><small>화면을 누르면 닫혀요</small>`;
+ n.classList.remove('on');void n.offsetWidth;n.classList.add('on');clearTimeout(nopeT);nopeT=setTimeout(()=>n.classList.remove('on'),7000);
+ render();
+}
+
+/* ====== 보물찾기 힌트 ====== */
+let HWAIT=60000;try{const v=localStorage.getItem('jugido-hwait');if(v!=null&&!isNaN(+v))HWAIT=+v}catch(e){}
+const cg=i=>!!(st.caught||{})[i];
+const hLv=i=>((st.hl||{})[i]||{}).n||1;
+function hintHTML(i){const n=hLv(i),h=P[i].hint;
+ let o=`<span class="rid">🔍 ${esc(h[0])}</span>`;
+ for(let k=1;k<n;k++)o+=`<span class="rid more">힌트 ${k}: ${esc(h[k])}</span>`;
+ if(n<h.length)o+=`<button class="btn sm ghost" data-hint="${i}">힌트 더 보기 (${n}/${h.length-1})</button> `;
+ return o}
+function moreHint(i){st.hl=st.hl||{};const c=st.hl[i]||{n:1,t:0},w=c.t+HWAIT-Date.now();
+ if(c.n>1&&w>0){toast(`다음 힌트는 ${Math.ceil(w/1000)}초 뒤에 열려요. 조원들과 조금 더 생각해 봐요!`);return}
+ st.hl[i]={n:c.n+1,t:Date.now()};save();render();ping&&ping(700)}
+const hintsUsed=()=>Object.values(st.hl||{}).reduce((a,c)=>a+((c&&c.n)||1)-1,0);
+
 /* ====== 홈 화면 ====== */
 function render(fresh){
  const got=i=>st.got.includes(i);
  $('#rose').innerHTML=roseSVG('h',i=>got(i)?1:0,st.got.length===8);
  $('#prog').innerHTML=P.map((p,i)=>`<i class="${got(i)?'on':''}" style="--c:${p.c}"></i>`).join('');
- $('#goBtn').textContent=st.got.length===8?'완성된 주기도문 보기':st.got.length?'계속 탐색하기':'탐색 시작';
+ $('#goBtn').textContent=st.got.length===8?(st.quiz?'완성된 주기도문 보기':'주기도문 완성하기'):st.got.length?'계속 탐색하기':'탐색 시작';
  $('#teamChip').textContent=st.tno?`${st.tno}조${st.team?' '+st.team:''} · 바꾸기`:'우리 조 정하기';
  $('#modeNote').textContent=demo()?'체험 모드: 카메라 없이 "여기서 찾기"를 눌러 바로 해 볼 수 있어요.':'"탐색 시작"을 누르고, 장소에 붙은 스테인드글라스 그림을 화면에 비춰 보세요.';
- $('#list').innerHTML=P.map((p,i)=>{const g=got(i);return `<div class="pl${g?' got':''}" style="--c:${p.c}">
+ const cur=curT(),ON=['첫','두','세','네','다섯','여섯','일곱','여덟'];
+ $('#list').innerHTML=order().map((i,k)=>{const p=P[i],g=got(i);
+  if(!g&&i!==cur)return `<div class="pl lock"><span class="lk">🔒</span><div><b>${ON[k]} 번째 보물 · ???</b><span>앞의 수수께끼를 풀면 열려요</span></div></div>`;
+  return `<div class="pl${g?' got':' now'}" style="--c:${p.c}">
   ${gemSVG(g?p.c:'#4a3870','m'+i,g?p.sym:'')}
-  <div><b>조각 ${i+1} · ${esc(p.place)}</b><span>${esc(g?p.t:(st.caught||{})[i]?'조각을 잡았어요! 관문을 통과하면 장미창에 끼워져요':'힌트: '+p.hint)}</span>
+  <div><b>${ON[k]} 번째 보물 · ${g||cg(i)?`조각 ${i+1} · ${esc(p.place)}`:`조각 ${i+1}을 찾아라!`}</b>${g?`<span>${esc(p.t)}</span>`:cg(i)?'<span>조각을 잡았어요! 관문을 통과하면 장미창에 끼워져요</span>':hintHTML(i)}
   ${!g&&(st.caught||{})[i]?`<button class="btn sm" data-gate="${i}">관문 도전하기</button> `:''}${g?(st.tno&&!(st.recv||{})[i]?`<button class="btn sm" data-pass="${i}">유리 조각 받기</button> `:'')+`<button class="btn sm ghost" data-see="${i}">카드 다시 보기</button>`:demo()?`<button class="btn sm" data-go="${i}">여기서 찾기</button>`:''}</div></div>`}).join('');
+ $('#list').insertAdjacentHTML('beforeend',goldCard());
  if(fresh!=null){const el=$(`#rose .pt[data-i="${fresh}"]`);if(el){el.classList.add('fresh');setTimeout(()=>{const r=el.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,P[fresh].c,.45)},250)}}
 }
-$('#list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.go)openEnc(+b.dataset.go);if(b.dataset.see)showCard(+b.dataset.see,true);if(b.dataset.pass)showPass(+b.dataset.pass,false);if(b.dataset.gate){const f=+b.dataset.gate;openGate(f,()=>gatePassed(f))}});
+$('#nope').addEventListener('click',()=>{clearTimeout(nopeT);$('#nope').classList.remove('on')});
+$('#list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.go)openEnc(+b.dataset.go);if(b.dataset.see)showCard(+b.dataset.see,true);if(b.dataset.hint)moreHint(+b.dataset.hint);if(b.dataset.gold!=null){if(inFrame||demo()){goldFound(innerWidth/2,innerHeight*.45)}else{reqOri();askTeam(openScan)}}if(b.dataset.pass)showPass(+b.dataset.pass,false);if(b.dataset.gate){const f=+b.dataset.gate;openGate(f,()=>gatePassed(f))}});
 $('#goBtn').addEventListener('click',()=>{
- if(st.got.length===8)return finale();
+ if(st.got.length===8)return st.quiz?finale():openQuiz();
  if(inFrame){toast('미리보기에서는 카메라를 쓸 수 없어요. 아래 "여기서 찾기"로 체험해 보세요');$('#places').scrollIntoView({behavior:'smooth'});return}
  reqOri();askTeam(openScan);
 });
@@ -464,7 +543,7 @@ function drawFx(dt){
   else if(p.k==='s'){p.r+=p.vr*dt;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.beginPath();cx.moveTo(0,-p.z);cx.lineTo(p.z*.6,p.z*.4);cx.lineTo(-p.z*.5,p.z*.7);cx.closePath();cx.fill();cx.restore()}
   else{p.r+=p.vr*dt;const z=p.z*(.6+.4*Math.sin(p.l*12));cx.fillStyle=p.c;star(p.x,p.y,z);cx.drawImage(sprite('#fff6c8'),p.x-z*.6,p.y-z*.6,z*1.2,z*1.2)}
  }
- for(let i=rings.length-1;i>=0;i--){const r=rings[i];r.l-=dt;if(r.l<=0){rings.splice(i,1);continue}r.r+=r.v*dt;r.v*=Math.pow(.96,dt*60);cx.globalAlpha=r.l/r.m;cx.strokeStyle=r.c;cx.lineWidth=r.w*(r.l/r.m);cx.beginPath();cx.arc(r.x,r.y,r.r,0,6.283);cx.stroke()}
+ for(let i=rings.length-1;i>=0;i--){const r=rings[i];r.l-=dt;if(r.l<=0){rings.splice(i,1);continue}r.r+=r.v*dt;r.v*=Math.pow(.96,dt*60);cx.globalAlpha=r.l/r.m;cx.strokeStyle=r.c;cx.lineWidth=r.w*(r.l/r.m);cx.beginPath();cx.arc(r.x,r.y,Math.max(0,r.r),0,6.283);cx.stroke()}
  cx.globalAlpha=1;cx.globalCompositeOperation='source-over';
 }
 
@@ -527,7 +606,7 @@ function loadAR(){
  return SC.loading=(async()=>{
   const mod=await import('./lib/mindar-image.prod.js');
   const res=await fetch('./targets/targets.mind');if(!res.ok)throw new Error('targets');
-  const total=+res.headers.get('Content-Length')||5877799;
+  const total=+res.headers.get('Content-Length')||12524036;
   let buf;
   if(res.body&&res.body.getReader){const rd=res.body.getReader(),ch=[];let got=0;for(;;){const {done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;if(mode==='scan')sstat(`그림 인식 준비 중 ${Math.min(99,Math.round(got/total*100))}%`)}buf=new Uint8Array(got);let o=0;for(const c of ch){buf.set(c,o);o+=c.length}}
   else buf=new Uint8Array(await res.arrayBuffer());
@@ -553,12 +632,30 @@ function onAR(d){
  let x=(cl[0]/cl[3]+1)/2*SC.cw,y=(1-cl[1]/cl[3])/2*SC.ch;
  const r=camRect(),k=cam.videoWidth/SC.cw;x=x*k*r.s+r.ox;y=y*k*r.s+r.oy;
  if(!isFinite(x)||!isFinite(y)){x=W/2;y=H*.47}
- found(d.targetIndex,Math.max(40,Math.min(W-40,x)),Math.max(90,Math.min(H-120,y)));
+ verifyHit(d.targetIndex,Math.max(40,Math.min(W-40,x)),Math.max(90,Math.min(H-120,y)));
+}
+/* 진짜·가짜 포스터 구별: 비슷한 그림끼리 추적 점수를 비교해요 */
+async function verifyHit(t,x,y){
+ if(SC.hold)return;SC.hold=true;stopScan();
+ const c=SC.ctrl,cv=SC.cv;let best=-1,bs=0;
+ try{
+  await new Promise(r=>setTimeout(r,260));
+  if(mode!=='scan'||c!==SC.ctrl){SC.hold=false;return}
+  const {featurePoints:fp}=await c.detect(cv);
+  for(const j of (t<16?[t,t<8?t+8:t-8]:[t])){if(j>=SC.dims.length)continue;const m=await c.match(fp,j);if(!m.modelViewTransform)continue;const tr=await c.track(cv,m.modelViewTransform,j);const n=tr.worldCoords.length;if(n>bs){bs=n;best=j}}
+ }catch(e){best=t;bs=99}
+ if(mode!=='scan'){SC.hold=false;return}
+ if(best<0||bs<12){SC.hold=false;return}
+ if(best>=8&&best<16){nopeAt(best-8,x,y);setTimeout(()=>{SC.hold=false},2500);return}
+ SC.hold=false;found(best,x,y);
 }
 function found(i,x,y){
- if(mode!=='scan'||i<0||i>7)return;
+ if(mode!=='scan'||i<0)return;
+ if(i===GOLD.idx){if(!st.fin){nopeAt(0,x,y,'gold');return}if(st.gold){toast('황금 조각은 이미 찾았어요!');return}stopScan();goldFound(x,y);return}
+ if(i>7)return;
  const now=performance.now();
- if(st.got.includes(i)){if(!SC.cool[i]||now-SC.cool[i]>4000){SC.cool[i]=now;toast(`조각 ${i+1} (${P[i].place})은 이미 찾았어요!`);burst(x,y,P[i].c,.25)}return}
+ if(!st.got.includes(i)&&i!==curT()){nopeAt(i,x,y,'later');return}
+ if(st.got.includes(i)){if(!SC.cool[i]||now-SC.cool[i]>4000){SC.cool[i]=now;toast(`조각 ${i+1}은 이미 찾았어요!`);burst(x,y,P[i].c,.25)}return}
  stopScan();
  rings.push({x,y,r:10,v:900,l:.9,m:.9,w:8,c:'#ffffff'});burst(x,y,P[i].c,.6);ping(1319);buzz([30,30,60]);
  openEnc(i,{x,y});
@@ -568,7 +665,7 @@ function stepScan(now){
  if(SC.Controller&&!SC.fail){
   if(setupCtrl()){
    try{SC.cv.getContext('2d').drawImage(cam,0,0,SC.cw,SC.ch)}catch(e){}
-   if(!SC.run){SC.run=true;try{SC.ctrl.processVideo(SC.cv)}catch(e){SC.fail=true}}
+   if(!SC.run&&!SC.hold){SC.run=true;try{SC.ctrl.processVideo(SC.cv)}catch(e){SC.fail=true}}
    sstat('그림이나 QR을 화면 안에 비춰 보세요');
   }
  }
@@ -576,7 +673,7 @@ function stepScan(now){
   SC.lq=now;const vw=cam.videoWidth,vh=cam.videoHeight,k=Math.min(1,420/Math.max(vw,vh)),w=Math.round(vw*k),h=Math.round(vh*k),q=SC.qc;
   if(q.width!==w)q.width=w;if(q.height!==h)q.height=h;
   try{const g=q.getContext('2d',{willReadFrequently:true});g.drawImage(cam,0,0,w,h);const c=jsQR(g.getImageData(0,0,w,h).data,w,h,{inversionAttempts:'dontInvert'});
-   if(c&&c.data){const i=P.findIndex(p=>c.data.includes('#'+p.code));if(i>=0){const L=c.location,r=camRect(),f=vw/w;const x=(L.topLeftCorner.x+L.bottomRightCorner.x)/2*f*r.s+r.ox,y=(L.topLeftCorner.y+L.bottomRightCorner.y)/2*f*r.s+r.oy;found(i,x,y)}}}catch(e){}
+   if(c&&c.data){if(c.data.includes('#'+GOLD.code)&&!SC.hold){found(GOLD.idx,W/2,H*.45)}const dk=DC.findIndex(d=>c.data.includes('#'+d));if(dk>=0&&!SC.hold){const L=c.location,r=camRect(),f=vw/w;nopeAt(dk,(L.topLeftCorner.x+L.bottomRightCorner.x)/2*f*r.s+r.ox,(L.topLeftCorner.y+L.bottomRightCorner.y)/2*f*r.s+r.oy)}const i=P.findIndex(p=>c.data.includes('#'+p.code));if(i>=0&&!SC.hold){const L=c.location,r=camRect(),f=vw/w;const x=(L.topLeftCorner.x+L.bottomRightCorner.x)/2*f*r.s+r.ox,y=(L.topLeftCorner.y+L.bottomRightCorner.y)/2*f*r.s+r.oy;found(i,x,y)}}}catch(e){}
  }
 }
 function stopScan(){if(SC.ctrl&&SC.run){try{SC.ctrl.stopProcessVideo()}catch(e){}}SC.run=false}
@@ -667,7 +764,8 @@ const G=[
  {k:'relay',n:'나눔 릴레이',d:'휴대폰을 한 사람씩 넘기며 감사한 것 한 가지를 말하고 빵을 눌러 나눠요.'},
  {k:'photo',n:'몸으로 하트 만들기',d:'조원 모두 함께 커다란 하트를 만들고 사진을 찍어요.',shape:'heart'},
  {k:'maze',n:'빛 구슬 미로',d:'휴대폰을 살살 기울여 빛 구슬을 굴려요. 어둠 구멍을 피해서 위쪽 빛까지!'},
- {k:'voice',n:'한목소리 고백',d:'조원 모두 다 같이 큰 소리로 "아멘!"을 외쳐서 빛 게이지를 채워요.'}
+ {k:'voice',n:'한목소리 고백',d:'조원 모두 다 같이 큰 소리로 "아멘!"을 외쳐서 빛 게이지를 채워요.'},
+ {k:'order',n:'주기도문 완성하기',d:'여덟 조각을 모두 모았어요! 구절을 순서대로 눌러 주기도문을 완성하면 장미창이 빛나요.',words:P.map(p=>p.t)}
 ];
 const PKEY=KEY+'-photos';
 let photos={};try{photos=JSON.parse(localStorage.getItem(PKEY)||'{}')||{}}catch(e){}
@@ -676,10 +774,10 @@ const gate=$('#gate'),gbody=$('#gbody'),gtip=$('#gtip');
 let GT=null; // 현재 관문 상태
 const gTip=t=>{if(gtip.textContent!==t)gtip.textContent=t};
 function openGate(i,done){
- const g=G[i],p=P[i];
+ const g=G[i],p=P[i]||{c:'#ffd23f'};
  GT={i,g,p,done,t:0,prog:0,stop:[]};
  gate.style.setProperty('--c',p.c);
- $('#gtt').textContent=`관문 ${i+1} · ${g.n}`;
+ $('#gtt').textContent=i<8?`관문 ${i+1} · ${g.n}`:`마지막 관문 · ${g.n}`;
  gbody.innerHTML='';gTip('');gate.classList.add('on');document.body.style.overflow='hidden';
  ({touch:gTouch,candle:gCandle,photo:gPhoto,order:gOrder,relay:gRelay,maze:gMaze,voice:gVoice})[g.k](GT);
 }
@@ -739,7 +837,7 @@ function gCandle(T){
 /* 3·6. 몸으로 모양 만들고 사진 */
 function shapeSVG(s){return s==='crown'?'<path d="M10 75h80l5-50-24 18L50 10 29 43 5 25z" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="5 4"/>':'<path d="M50 88 44 82C20 61 6 48 6 32 6 19 16 9 29 9c8 0 15 4 21 10 6-6 13-10 21-10 13 0 23 10 23 23 0 16-14 29-38 50z" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="5 4"/>'}
 function gPhoto(T){
- gbody.innerHTML=`<div class="gd">${esc(T.g.d)}</div><div class="ph" id="phb"><video id="gv" playsinline muted></video><svg viewBox="0 0 100 100" class="shp">${shapeSVG(T.g.shape)}</svg><div class="cnt" id="cnt"></div><img id="gimg" alt="우리 조 사진"></div>
+ gbody.innerHTML=`<div class="gd">${esc(T.g.d)}</div><div class="gph" id="phb"><video id="gv" playsinline muted></video><svg viewBox="0 0 100 100" class="shp">${shapeSVG(T.g.shape)}</svg><div class="cnt" id="cnt"></div><img id="gimg" alt="우리 조 사진"></div>
  <div class="row2"><button class="btn ghost sm" id="flip">카메라 바꾸기</button><button class="btn" id="shot">찰칵!</button></div>`;
  let s=null,face='environment';const v=$('#gv');
  const start=async()=>{if(s)s.getTracks().forEach(t=>t.stop());try{s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:face}},audio:false});if(!GT){s.getTracks().forEach(t=>t.stop());return}v.srcObject=s;await v.play();v.classList.toggle('mir',face==='user');gTip('점선 모양처럼 몸으로 만들어요. 준비되면 찰칵!')}catch(e){s=null;$('#phb').classList.add('nocam');$('#flip').style.display='none';gTip('카메라를 쓸 수 없어요. 모양을 만들고 선생님께 보여 준 뒤 눌러요');$('#shot').textContent='만들었어요!'}};
@@ -763,10 +861,11 @@ function gPhoto(T){
 function gOrder(T){
  const w=T.g.words,mix_=w.map((x,i)=>i).sort(()=>Math.random()-.5);
  if(mix_.every((v,i)=>v===i))mix_.reverse();
- gbody.innerHTML=`<div class="gd">${esc(T.g.d)}</div><div class="ans" id="ans"></div><div class="chips" id="chips">${mix_.map(i=>`<button class="chip2" data-i="${i}">${esc(w[i])}</button>`).join('')}</div>`;
+ const big=w.length>5;
+ gbody.innerHTML=`<div class="gd">${esc(T.g.d)}</div><div class="ans" id="ans">${big?`<span>0 / ${w.length}</span>`:''}</div><div class="chips${big?' big':''}" id="chips">${mix_.map(i=>`<button class="chip2" data-i="${i}">${esc(w[i])}</button>`).join('')}</div>`;
  let at=0;gTip('첫 번째 말씀부터 눌러요');
  $('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;ac();
-  if(+b.dataset.i===at){b.disabled=true;b.classList.add('ok');const s=document.createElement('span');s.textContent=w[at];$('#ans').appendChild(s);const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,T.p.c,.15);ping(660+at*110);at++;gTip(at<w.length?'잘했어요! 다음은?':'');if(at===w.length)setTimeout(gateWin,400)}
+  if(+b.dataset.i===at){b.disabled=true;b.classList.add('ok');if(big){b.textContent=(at+1)+'. '+w[at];const C=$('#chips');C.insertBefore(b,C.children[at]);$('#ans').innerHTML=`<span>${at+1} / ${w.length}</span>`}else{const s=document.createElement('span');s.textContent=w[at];$('#ans').appendChild(s)}const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,T.p.c,.15);ping(660+at*110);at++;gTip(at<w.length?'잘했어요! 다음은?':'');if(at===w.length)setTimeout(gateWin,400)}
   else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');buzz(80);gTip('앗, 순서가 달라요. 다시 생각해 봐요')}});
  T.step=()=>{};
 }
@@ -841,7 +940,7 @@ function gVoice(T){
 
 function gatePassed(i){if(!st.got.includes(i)){st.got.push(i)}save();if(st.tno&&!(st.recv||{})[i]){showPass(i,true);return}afterCard(i)}
 /* ====== 유리 조각 받기 ====== */
-function afterCard(cf){render(cf);if(cf!=null){$('#rose').scrollIntoView({behavior:'smooth',block:'center'});if(st.got.length===8&&!st.fin)setTimeout(finale,1800)}}
+function afterCard(cf){render(cf);if(cf!=null){$('#rose').scrollIntoView({behavior:'smooth',block:'center'});if(st.got.length===8&&!st.fin)setTimeout(()=>st.quiz?finale():openQuiz(),1800)}}
 
 function bandSVG(k,c){
  const pt=(r,a)=>{a=a*Math.PI/180;return[(r*Math.sin(a)).toFixed(1),(-r*Math.cos(a)).toFixed(1)]};
@@ -854,11 +953,11 @@ let passFresh=null;
 function showPass(i,fresh){
  const p=P[i],t=st.tno;passFresh=fresh?i:null;
  const b=$('#passBox');b.style.setProperty('--c',p.c);
- b.innerHTML=`<p>이 화면을 <b>${esc(p.place)}</b> 선생님께 보여 주세요</p>
- <div class="big">${t}조</div><p>${i+1}번 꽃잎 · ${esc(p.place)} 조각</p>
+ b.innerHTML=`<p>이 화면을 <b>조 선생님</b>께 보여 주세요</p>
+ <div class="big">${t}조</div><p>${i+1}번 꽃잎 조각</p>
  ${bandSVG(t-1,p.c)}
- <p class="code">확인 번호 <b>${pcode(t,i+1)}</b></p>
- <p>선생님께 진짜 유리 조각을 받아요. 마지막 날 본당 장미창에 끼워요!</p>
+ <p class="code">조각 앞면 글씨 <b>${t}조-${i+1}</b></p>
+ <p>조 선생님께 진짜 유리 조각을 받아요. 마지막에 다 함께 장미창에 끼워요!</p>
  <button class="btn" id="passOk">조각을 받았어요</button><button class="btn ghost" id="passLater">나중에 받을게요</button>`;
  $('#pass').classList.add('on');
  $('#passOk').addEventListener('click',()=>{st.recv=st.recv||{};st.recv[i]=1;save();closePass()});
@@ -878,7 +977,7 @@ function finale(){
  P.forEach((p,i)=>T(()=>{const el=$(`#rose2 .pt[data-i="${i}"]`);el.classList.remove('dim');const r=el.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,p.c,.35);$('#lines').children[i].classList.add('on');tone([523,587,659,698,784,880,988,1047][i],0,1.4,'triangle',.1)},700+i*1000));
  T(()=>{$('#rose2').innerHTML=roseSVG('f',()=>1,true);const r=$('#rose2').getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,'#ffd23f',1.5);chime();buzz([60,60,200]);$('#amen').classList.add('on');
   if(!st.fin){st.fin=true;const d=new Date();st.finAt=`${d.getMonth()+1}월 ${d.getDate()}일 ${d.getHours()}시 ${String(d.getMinutes()).padStart(2,'0')}분`;save()}
-  $('#stamp').textContent=`${tName()} · ${st.finAt||''} 주기도문 완성! 이 화면을 선생님께 보여 주세요.`;$('#stamp').classList.add('on');
+  $('#stamp').textContent=`${tName()} · ${st.finAt||''} 주기도문 완성! (힌트 ${hintsUsed()}번 사용)${st.gold?' ★ 황금 조각':''} 이 화면을 선생님께 보여 주세요.`;$('#stamp').classList.add('on');
   try{$('#album').innerHTML=Object.keys(photos).map(k=>`<img alt="우리 조 사진" src="${String(photos[k]).startsWith('data:image/jpeg')?photos[k]:''}">`).join('')}catch(e){}
   for(let k=0;k<22;k++)T(()=>fw(R(W*.1,W*.9),R(H*.1,H*.55),P[k%8].c),300+k*330);
   $('#amen').scrollIntoView({behavior:'smooth',block:'center'});
@@ -889,13 +988,14 @@ $('#finClose').addEventListener('click',()=>{finT.forEach(clearTimeout);$('#fin'
 /* ====== 선생님용 ====== */
 let resetArm=false;
 const tp=$('#tp');
-function tpRender(){$('#tPr').textContent=PR?'연습 끝내기 (연습 기록 지우기)':'선생님 연습 모드 시작';$('#tDemo').textContent=inFrame?'체험 모드 (미리보기에서는 항상 켜짐)':st.demo?'체험 모드 끄기':'체험 모드 켜기 (카메라 없이 테스트)';$('#tReset').textContent=resetArm?'정말 지울까요? 한 번 더 누르세요':'이 기기의 진행 초기화'}
+function tpRender(){$('#tHw').textContent='힌트 기다리는 시간: '+(HWAIT?HWAIT/60000+'분':'없음 (바로 열림)')+' · 눌러서 바꾸기';$('#tPr').textContent=PR?'연습 끝내기 (연습 기록 지우기)':'선생님 연습 모드 시작';$('#tDemo').textContent=inFrame?'체험 모드 (미리보기에서는 항상 켜짐)':st.demo?'체험 모드 끄기':'체험 모드 켜기 (카메라 없이 테스트)';$('#tReset').textContent=resetArm?'정말 지울까요? 한 번 더 누르세요':'이 기기의 진행 초기화'}
 $('#tOpen').addEventListener('click',()=>{resetArm=false;tpRender();tp.classList.add('on')});
 $('#tClose').addEventListener('click',()=>tp.classList.remove('on'));
 $('#tDemo').addEventListener('click',()=>{if(inFrame)return;st.demo=!st.demo;save();tpRender();render()});
 $('#tPr').addEventListener('click',()=>{try{if(PR){localStorage.removeItem('jugido-mode');localStorage.removeItem('jugido-practice-v1');localStorage.removeItem('jugido-practice-v1-photos')}else localStorage.setItem('jugido-mode','practice')}catch(e){}location.reload()});
+$('#tHw').addEventListener('click',()=>{const L=[60000,120000,180000,0];HWAIT=L[(L.indexOf(HWAIT)+1)%L.length];try{localStorage.setItem('jugido-hwait',HWAIT)}catch(e){}tpRender()});
 $('#tFin').addEventListener('click',()=>{tp.classList.remove('on');finale()});
-$('#tReset').addEventListener('click',()=>{if(!resetArm){resetArm=true;tpRender();return}st={got:[],done:{},fin:false,demo:st.demo,finAt:'',team:'',tno:0,recv:{},caught:{}};photos={};savePhotos();save();resetArm=false;tpRender();render();toast('진행 기록을 지웠어요')});
+$('#tReset').addEventListener('click',()=>{if(!resetArm){resetArm=true;tpRender();return}st={got:[],done:{},fin:false,demo:st.demo,finAt:'',team:'',tno:0,recv:{},caught:{},hl:{},quiz:0,gold:0};photos={};savePhotos();save();resetArm=false;tpRender();render();toast('진행 기록을 지웠어요')});
 $('#tQr').addEventListener('click',()=>{tp.classList.remove('on');openQR()});
 
 let qrLib=null;
@@ -908,11 +1008,12 @@ function openQR(){
 async function makeQR(){
  const raw=$('#qbase').value.trim().split('#')[0],base=/^https?:\/\//.test(raw)?raw:'jugido',g=$('#qgrid');
  try{await loadQR()}catch(e){g.innerHTML='<p>QR 도구를 불러오지 못했어요.</p>';return}
- g.innerHTML=P.map((p,i)=>{const q=qrcode(0,'M');q.addData(base+'#'+p.code);q.make();return `<section class="poster" style="--c:${p.c}">
-  <div class="ph"><span>주기도문 빛 조각</span><b>${i+1}</b></div>
-  <img class="art" src="targets/p${i+1}.png" alt="빛 조각 ${i+1} 그림">
-  <div class="pf"><div><b>${esc(p.place)}</b><p>"탐색 시작"을 누르고 이 그림 앞에 멈춰 서서 화면에 비춰 보세요.</p></div>
-  <div class="pq"><img alt="조각 ${i+1} QR코드" src="${q.createDataURL(6,2)}"><small>그림이 안 되면<br>이 QR을 비춰요</small></div></div></section>`}).join('');
+ const L=P.map((p,i)=>({p,i,code:p.code,img:'p'+(i+1),k:p.code})).concat(P.map((p,i)=>({p,i,code:DC[i],img:'d'+(i+1),k:DC[i]}))).concat([{p:{c:GOLD.c},i:-1,code:GOLD.code,img:'g',k:GOLD.code}]);
+ g.innerHTML=L.map(({p,i,code,img,k})=>{const q=qrcode(0,'M');q.addData(base+'#'+code);q.make();return `<section class="poster" style="--c:${p.c}">
+  <div class="ph"><span>주기도문 빛 조각</span><b>${i<0?'★':i+1}</b></div>
+  <img class="art" src="targets/${img}.png" alt="빛 조각 그림">
+  <div class="pf"><div><b>빛 조각이 숨어 있을까요?</b><p>"탐색 시작"을 누르고 이 그림 앞에 멈춰 서서 화면에 비춰 보세요.</p></div>
+  <div class="pq"><img alt="QR코드" src="${q.createDataURL(6,2)}"><small>그림이 안 되면<br>이 QR을 비춰요</small></div></div><div class="pid">${k}</div></section>`}).join('');
 }
 $('#qMake').addEventListener('click',makeQR);
 $('#qPrint').addEventListener('click',()=>{try{window.print()}catch(e){toast('브라우저 메뉴에서 인쇄를 선택해 주세요')}});
@@ -926,7 +1027,11 @@ let tt;function toast(t){const el=$('#toast');el.textContent=t;el.classList.add(
 
 /* ====== QR로 들어왔을 때 ====== */
 function route(){
- const h=location.hash.slice(1),i=P.findIndex(p=>p.code===h);if(i<0)return;
+ const h=location.hash.slice(1),i=P.findIndex(p=>p.code===h),dk=DC.indexOf(h);
+ if(dk>=0){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}setTimeout(()=>showNope(dk),400);return}
+ if(h===GOLD.code){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}if(!st.fin)setTimeout(()=>showNope(0,'gold'),400);else if(!st.gold)setTimeout(()=>goldFound(W/2,H*.45),400);else toast('황금 조각은 이미 찾았어요!');return}
+ if(i<0)return;
+ if(!st.got.includes(i)&&i!==curT()){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}setTimeout(()=>showNope(i,'later'),400);return}
  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
  if(st.got.includes(i)){toast(`조각 ${i+1}은 이미 찾았어요!`);showCard(i,true)}else openEnc(i);
 }
@@ -936,7 +1041,7 @@ addEventListener('hashchange',route);
 let last=performance.now();
 function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;stepEnc(dt,now/1000);stepScan(now/1000);if(GT&&GT.step&&!GT.won){GT.t+=dt;GT.step(dt)}drawFx(dt);requestAnimationFrame(loop)}
 render();route();requestAnimationFrame(loop);
-if(/[?&]t=1/.test(location.search))window.__T={openGate,st:()=>st};
+if(/[?&]t=1/.test(location.search))window.__T={openGate,st:()=>st,render,save,curT};
 }
 </script>
 </body>
