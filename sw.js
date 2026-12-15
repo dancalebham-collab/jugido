@@ -1,4 +1,4 @@
-const C='jugido-v2';
+const C='jugido-v3';
 const A=['./','./index.html','./lib/mindar-image.prod.js','./lib/controller-mGt1s8dJ.js','./lib/ui-fBadYuor.js','./lib/jsQR.js','./lib/qrcode.js','./targets/targets.mind'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(A)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
