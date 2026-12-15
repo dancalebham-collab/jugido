@@ -265,6 +265,35 @@ body.pr #prBar{display:block}
 .poster .pq img{width:100%;image-rendering:pixelated;display:block}
 .poster .pq small{font-size:11px;line-height:1.3;display:block;margin-top:2px}
 @page{size:A4;margin:10mm}
+.howd{margin:18px 0 0;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:0 14px}
+.howd summary{cursor:pointer;padding:12px 0;font:400 16px "Black Han Sans","Gowun Dodum",sans-serif;list-style:none;text-align:center}
+.howd summary::-webkit-details-marker{display:none}
+.howd .how{margin:0 0 12px}
+.pl.lock.sum{opacity:.85}
+.gotH{margin:16px 0 8px;font:400 17px "Black Han Sans","Gowun Dodum",sans-serif}
+.minis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.pl.mini{padding:8px 10px;grid-template-columns:30px minmax(0,1fr);gap:8px;border-radius:14px;align-items:start}
+.pl.mini .mb{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.pl.mini .mb .btn.sm{margin:0;padding:4px 9px!important;font-size:11.5px!important;min-height:0!important;line-height:1.3;box-shadow:none}
+.pl.mini svg{width:30px;height:30px}
+.pl.mini b{font-size:13px;display:block;line-height:1.3}
+.pl.mini>div>span{display:none}
+.pl.mini .btn.sm{padding:5px 10px;font-size:12px;margin-top:4px}
+@media(max-width:600px){
+ main{padding-top:calc(10px + env(safe-area-inset-top))}
+ header .logo{font-size:clamp(38px,10.5vw,52px);margin:2px 0 4px}
+ .ribbon{font-size:14px}
+ header .sub{display:none}
+ #teamChip{margin-top:8px}
+ .hero{margin:4px 0 0}
+ #rose{width:min(56vw,250px)}
+ .prog{margin:4px 0 8px}
+ .cta{margin:4px 0}
+ .cta .btn.big{padding-block:12px}
+ #places{font-size:20px;margin:14px 0 4px}
+ #modeNote{font-size:13px;margin:0 0 8px}
+ .places{gap:8px}
+}
 @media print{body{background:#fff}body>*:not(#qrv){display:none!important}#qrv{position:static;display:block!important;background:#fff;overflow:visible}#qrv .in{padding:0;max-width:none}.noprint{display:none!important}#qgrid{display:block;margin:0}.poster{width:100%;height:276mm;box-shadow:none;break-after:page;page-break-after:always;border-radius:0;align-content:space-between;padding:8mm 10mm}.poster .art{width:170mm;height:170mm;margin:auto}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
@@ -284,14 +313,15 @@ body.pr #prBar{display:block}
   </section>
   <div class="prog" id="prog"></div>
   <div class="cta"><button class="btn big" id="goBtn">탐색 시작</button></div>
+  <h2 id="places">지금 찾을 보물</h2>
+  <p class="note" id="modeNote"></p>
+  <div class="places" id="list"></div>
+  <details class="howd"><summary>❓ 게임 방법</summary>
   <div class="how">
     <div><b>1. 장소 찾기</b>힌트를 보고 조원과 함께 교회를 돌아다녀요</div>
     <div><b>2. 그림 비추기</b>스테인드글라스 그림 앞에 멈춰 서서 화면에 비춰요</div>
     <div><b>3. 빛 붙잡기</b>솟아오른 빛 조각을 꾹 눌러 붙잡아요</div>
-  </div>
-  <h2 id="places">여덟 개의 빛 조각</h2>
-  <p class="note" id="modeNote"></p>
-  <div class="places" id="list"></div>
+  </div></details>
   <footer><button class="link" id="tOpen">선생님용 설정</button></footer>
 </main>
 
@@ -511,15 +541,20 @@ function render(fresh){
  $('#prog').innerHTML=P.map((p,i)=>`<i class="${got(i)?'on':''}" style="--c:${p.c}"></i>`).join('');
  $('#goBtn').textContent=st.got.length===8?(st.quiz?'완성된 주기도문 보기':'주기도문 완성하기'):st.got.length?'계속 탐색하기':'탐색 시작';
  $('#teamChip').textContent=st.tno?`${st.tno}조${st.team?' '+st.team:''} · 바꾸기`:'우리 조 정하기';
- $('#modeNote').textContent=demo()?'체험 모드: 카메라 없이 "여기서 찾기"를 눌러 바로 해 볼 수 있어요.':'"탐색 시작"을 누르고, 장소에 붙은 스테인드글라스 그림을 화면에 비춰 보세요.';
+ $('#modeNote').style.display=st.got.length===8?'none':'';$('#modeNote').textContent=demo()?'체험 모드: 카메라 없이 "여기서 찾기"를 눌러 바로 해 볼 수 있어요.':'"탐색 시작"을 누르고, 장소에 붙은 스테인드글라스 그림을 화면에 비춰 보세요.';
  const cur=curT(),ON=['첫','두','세','네','다섯','여섯','일곱','여덟'];
- $('#list').innerHTML=order().map((i,k)=>{const p=P[i],g=got(i);
-  if(!g&&i!==cur)return `<div class="pl lock"><span class="lk">🔒</span><div><b>${ON[k]} 번째 보물 · ???</b><span>앞의 수수께끼를 풀면 열려요</span></div></div>`;
+ const ord=order(),card=(i,k)=>{const p=P[i],g=got(i);
   return `<div class="pl${g?' got':' now'}" style="--c:${p.c}">
   ${gemSVG(g?p.c:'#4a3870','m'+i,g?p.sym:'')}
   <div><b>${ON[k]} 번째 보물 · ${g||cg(i)?`조각 ${i+1} · ${esc(p.place)}`:`조각 ${i+1}을 찾아라!`}</b>${g?`<span>${esc(p.t)}</span>`:cg(i)?'<span>조각을 잡았어요! 관문을 통과하면 장미창에 끼워져요</span>':hintHTML(i)}
-  ${!g&&(st.caught||{})[i]?`<button class="btn sm" data-gate="${i}">관문 도전하기</button> `:''}${g?(st.tno&&!(st.recv||{})[i]?`<button class="btn sm" data-pass="${i}">유리 조각 받기</button> `:'')+`<button class="btn sm ghost" data-see="${i}">카드 다시 보기</button>`:demo()?`<button class="btn sm" data-go="${i}">여기서 찾기</button>`:''}</div></div>`}).join('');
- $('#list').insertAdjacentHTML('beforeend',goldCard());
+  ${!g&&(st.caught||{})[i]?`<button class="btn sm" data-gate="${i}">관문 도전하기</button> `:''}${g?(st.tno&&!(st.recv||{})[i]?`<button class="btn sm" data-pass="${i}">유리 조각 받기</button> `:'')+`<button class="btn sm ghost" data-see="${i}">카드 다시 보기</button>`:demo()?`<button class="btn sm" data-go="${i}">여기서 찾기</button>`:''}</div></div>`};
+ const kc=ord.indexOf(cur),lockN=ord.filter(i=>!got(i)&&i!==cur).length,gotL=ord.filter(got);
+ let h=(cur!=null&&kc>=0&&!got(cur))?card(cur,kc):'';
+ h+=goldCard();
+ if(lockN)h+=`<div class="pl lock sum"><span class="lk">🔒</span><div><b>남은 보물 ${lockN}개</b><span>지금 보물을 찾으면 다음 수수께끼가 열려요</span></div></div>`;
+ if(gotL.length)h+=`<h3 class="gotH">모은 조각 ${gotL.length}/8</h3><div class="minis">`+gotL.map(i=>{const p=P[i],nr=st.tno&&!(st.recv||{})[i];return `<div class="pl got mini" style="--c:${p.c}">${gemSVG(p.c,'n'+i,p.sym)}<div><b>조각 ${i+1} · ${esc(p.place)}</b><div class="mb">${nr?`<button class="btn sm" data-pass="${i}">유리 조각 받기</button>`:''}<button class="btn sm ghost" data-see="${i}">카드 보기</button></div></div></div>`}).join('')+'</div>';
+ $('#list').innerHTML=h;
+ $('#places').style.display=(cur!=null&&!got(cur))?'':'none';
  if(fresh!=null){const el=$(`#rose .pt[data-i="${fresh}"]`);if(el){el.classList.add('fresh');setTimeout(()=>{const r=el.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,P[fresh].c,.45)},250)}}
 }
 $('#nope').addEventListener('click',()=>{clearTimeout(nopeT);$('#nope').classList.remove('on')});
