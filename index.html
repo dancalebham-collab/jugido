@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>주기도문 빛 조각 찾기</title>
+<title>프레이 GO · 잃어버린 주기도문을 찾아라</title>
 <meta name="claude:search" content="교회 곳곳을 조별로 돌아다니며 주기도문 여덟 구절을 빛 조각으로 모으는 AR 수집 게임. 장소마다 붙은 스테인드글라스 포스터나 QR을 카메라 화면에 비추면 빛나는 크리스탈 조각이 솟아오르고, 꾹 눌러 붙잡으면 화려한 빛 효과와 함께 구절 카드가 열린다. 모은 조각은 장미창을 하나씩 밝히고, 다 모으면 주기도문 완성 화면이 나온다. 포스터 인쇄 화면도 들어 있다. 보물찾기, 이미지 인식 AR 게임과 비슷하다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Nanum+Myeongjo:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gowun+Dodum&family=Nanum+Myeongjo:wght@700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#170b2a;--bg2:#22113c;--ink:#f8f1ff;--mut:#c9b8e6;--gold:#ffd23f;--line:#3f2866}
 *{box-sizing:border-box;min-width:0}
@@ -14,6 +14,39 @@ html,body{margin:0}
 body{background:radial-gradient(120% 70% at 50% 0%,#3d1c68 0%,var(--bg) 62%) var(--bg);color:var(--ink);font:16px/1.6 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;min-height:100vh}
 main{max-width:1100px;margin:auto;padding:calc(20px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
 header{text-align:center}
+.logo{display:inline-flex;align-items:flex-end;gap:.08em;font:400 1em/1 "Black Han Sans","Gowun Dodum",sans-serif;position:relative;user-select:none}
+.logo .lp{background:linear-gradient(180deg,#ffffff 0%,#efe6ff 45%,#b993ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:.02em #3b1a70;filter:drop-shadow(0 .05em 0 #2a1150) drop-shadow(0 0 .25em #b07cff99);letter-spacing:.02em}
+.logo .lg{font-size:1.32em;transform:skewX(-10deg);background:linear-gradient(180deg,#fffbe0 0%,#ffe36b 38%,#ffb21f 70%,#ff7a1a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:.02em #6b2f00;filter:drop-shadow(0 .05em 0 #5a2400) drop-shadow(0 0 .3em #ffd23fcc);margin-left:.06em;letter-spacing:-.01em}
+.logo .sp{position:absolute;right:-.28em;top:-.18em;font-size:.45em;color:#fff;text-shadow:0 0 .4em #ffd23f,0 0 .8em #fff;animation:twk 1.8s ease-in-out infinite}
+@keyframes twk{0%,100%{opacity:.3;transform:scale(.6) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(90deg)}}
+header .logo{font-size:clamp(46px,12vw,68px);margin:8px 0 6px}
+.ribbon{display:inline-block;font:400 clamp(16px,4.4vw,20px) "Black Han Sans","Gowun Dodum",sans-serif;letter-spacing:.05em;color:#2b1500;background:linear-gradient(180deg,#fff1a0,#ffd23f);padding:6px 22px;margin:0 0 10px;clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%);box-shadow:0 0 20px #ffd23f55}
+.pl>div>b{font:400 18px "Black Han Sans","Gowun Dodum",sans-serif;letter-spacing:.02em}.how b{font-family:"Black Han Sans","Gowun Dodum",sans-serif;font-weight:400;letter-spacing:.02em}
+#splash{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:radial-gradient(70% 55% at 50% 45%,#4a2185 0%,#1a0b33 60%,#0b0418 100%);overflow:hidden;cursor:pointer;transition:opacity .6s,visibility .6s}
+#splash.out{opacity:0;visibility:hidden}
+#splash .rays{position:absolute;left:50%;top:45%;width:180vmax;height:180vmax;translate:-50% -50%;background:repeating-conic-gradient(from 0deg,#ffd23f22 0deg 6deg,transparent 6deg 18deg);mask:radial-gradient(closest-side,#000 10%,transparent 70%);-webkit-mask:radial-gradient(closest-side,#000 10%,transparent 70%);animation:spin 26s linear infinite;opacity:0;transition:opacity 1.2s .6s}
+#splash.go .rays{opacity:1}
+@keyframes spin{to{rotate:360deg}}
+#splash .rw{position:absolute;left:50%;top:45%;width:min(110vw,620px);translate:-50% -50%;opacity:.0;filter:drop-shadow(0 0 30px #b07cff);transition:opacity 1.4s .2s}
+#splash.go .rw{opacity:.28}
+#splash .in{position:relative;text-align:center;padding:0 16px}
+#splash .logo{font-size:clamp(64px,19vw,120px)}
+#splash .logo .lp{display:inline-block;opacity:0;transform:translateY(30px) scale(.8);filter:blur(10px);transition:all .7s cubic-bezier(.2,1.4,.4,1) .15s}
+#splash .logo .lg{display:inline-block;opacity:0;transform:skewX(-10deg) scale(2.6);transition:all .45s cubic-bezier(.2,1.6,.4,1) .75s}
+#splash.go .logo .lp{opacity:1;transform:none;filter:drop-shadow(0 .05em 0 #2a1150) drop-shadow(0 0 .25em #b07cff99)}
+#splash.go .logo .lg{opacity:1;transform:skewX(-10deg) scale(1)}
+#splash .ribbon{margin-top:14px;opacity:0;transform:scaleX(.2);transition:all .5s cubic-bezier(.2,1.4,.4,1) 1.25s}
+#splash.go .ribbon{opacity:1;transform:none}
+#splash .tap{margin-top:34px;font:400 18px "Black Han Sans","Gowun Dodum",sans-serif;letter-spacing:.08em;color:#e9ddff;opacity:0;transition:opacity .6s 2s}
+#splash.go .tap{opacity:1;animation:pls 1.6s ease-in-out 2.2s infinite}
+@keyframes pls{50%{opacity:.35}}
+#splash .fl{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#splash.go .fl{animation:fl .7s ease-out .78s}
+@keyframes fl{0%{opacity:0}15%{opacity:.75}100%{opacity:0}}
+@media print{#splash{display:none!important}}
+
+h1 .go{color:var(--gold);font-style:italic;letter-spacing:.02em;text-shadow:0 0 24px #ffd23faa}
+.kick{font:400 19px "Black Han Sans","Gowun Dodum",sans-serif;color:#ffe08a;margin:-4px 0 6px;letter-spacing:.04em}
 h1{font:800 clamp(34px,8vw,52px)/1.08 "Nanum Myeongjo",serif;margin:6px 0 10px;text-shadow:0 0 30px #b07cff88}
 .sub{color:var(--mut);max-width:30em;margin:0 auto}
 .hero{display:grid;justify-items:center;margin:10px 0 4px;position:relative}
@@ -27,14 +60,14 @@ h1{font:800 clamp(34px,8vw,52px)/1.08 "Nanum Myeongjo",serif;margin:6px 0 10px;t
 .prog i{width:28px;height:8px;border-radius:9px;background:#3a2560}
 .prog i.on{background:var(--c);box-shadow:0 0 10px var(--c)}
 .cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.btn{font:inherit;font-size:17px;font-weight:700;min-height:48px;padding:10px 24px;border-radius:999px;border:0;background:var(--gold);color:#2b1500;cursor:pointer;box-shadow:0 0 24px #ffd23f55}
+.btn{font:400 18px "Black Han Sans","Gowun Dodum",sans-serif;letter-spacing:.03em;min-height:48px;padding:10px 24px;border-radius:999px;border:0;background:var(--gold);color:#2b1500;cursor:pointer;box-shadow:0 0 24px #ffd23f55}
 .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
 .btn.sm{font-size:15px;min-height:44px;padding:8px 16px}
 .btn:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:30px 0 8px}
 .how div{background:#ffffff0c;border-radius:16px;padding:12px;text-align:center;font-size:15px;color:var(--mut)}
 .how b{display:block;color:var(--ink);font-size:16px;flex:none;white-space:nowrap}
-h2{font:800 26px/1.2 "Nanum Myeongjo",serif;margin:34px 0 12px}
+h2{font:400 28px/1.2 "Black Han Sans","Gowun Dodum",sans-serif;letter-spacing:.02em;background:linear-gradient(180deg,#fff 30%,#cdb6ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #2a1150) drop-shadow(0 0 14px #b07cff66);margin:34px 0 12px}
 .pl.lock{opacity:.55}.pl .lk{font-size:30px;text-align:center}.pl.now{border-color:var(--c);box-shadow:0 0 18px color-mix(in srgb,var(--c) 45%,transparent)}.pl.gold{--c:#ffc61a;border-color:#ffc61a;background:linear-gradient(135deg,#3b2a05,#1c0e33)}
 .pl .rid{display:block;margin-top:3px}.pl .rid.more{color:#ffe08a;font-size:.93em}.pl .rid+.btn{margin-top:6px}
 .places{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
@@ -103,23 +136,23 @@ body.pr #prBar{display:block}
 #gate{--c:#fff;z-index:31;background:radial-gradient(100% 70% at 50% 40%,color-mix(in srgb,var(--c) 28%,#1c0e33),#0d0619 75%);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;display:none;flex-direction:column}
 #gate.on{display:flex}
 .ghd{display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 14px 6px}
-#gtt{flex:1;font:800 22px "Nanum Myeongjo",serif}
+#gtt{flex:1;font:400 23px "Black Han Sans","Gowun Dodum",sans-serif;letter-spacing:.02em;color:#fff;text-shadow:0 2px 0 #2a1150,0 0 16px color-mix(in srgb,var(--c) 70%,transparent)}
 #gbody{flex:1;display:flex;flex-direction:column;align-items:center;gap:14px;padding:6px 16px;min-height:0}
 #gtip{text-align:center;font-weight:700;font-size:17px;padding:10px 16px calc(22px + env(safe-area-inset-bottom));min-height:3.4em}
 .gd{max-width:28em;text-align:center;color:var(--mut);font-size:15.5px;word-break:keep-all}
 .gring{position:absolute;inset:-6%;width:112%;height:112%;pointer-events:none}
 .pad{position:relative;width:min(78vw,46vh);aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 45%,transparent),#ffffff08);border:2px dashed #ffffff55;touch-action:none;display:grid;place-items:center}
-.pc{font:800 40px/1 "Nanum Myeongjo",serif;pointer-events:none}
+.pc{font:400 44px/1 "Black Han Sans","Gowun Dodum",sans-serif;pointer-events:none}
 .fd{position:absolute;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;background:radial-gradient(closest-side,#fff,var(--c) 50%,transparent);pointer-events:none;animation:pulse 1s infinite}
 .cdl{position:relative;width:min(48vw,26vh);aspect-ratio:1/2}.cdl svg#cdl{width:100%;height:100%;overflow:visible}
 .cdl .gring{inset:15% -45% 25%;width:190%;height:60%}
-.tm{font:800 44px/1 "Nanum Myeongjo",serif}.tm.sm{font-size:22px;color:var(--mut)}
+.tm{font:400 48px/1 "Black Han Sans","Gowun Dodum",sans-serif}.tm.sm{font-size:22px;color:var(--mut)}
 .gph{position:relative;width:min(84vw,44vh);aspect-ratio:3/4;border-radius:20px;overflow:hidden;background:#000;border:3px solid var(--c)}
 .gph video,.gph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.gph video.mir{transform:scaleX(-1)}
 .gph img{opacity:0;transition:opacity .4s}.gph img.on{opacity:1}
 .gph .shp{position:absolute;inset:12%;width:76%;height:76%;opacity:.85;filter:drop-shadow(0 0 6px var(--c))}
 .gph.nocam{background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 40%,#1c0e33),#0d0619)}
-.cnt{position:absolute;inset:0;display:grid;place-items:center;font:800 120px/1 "Nanum Myeongjo",serif;color:#fff;text-shadow:0 0 30px var(--c);pointer-events:none}
+.cnt{position:absolute;inset:0;display:grid;place-items:center;font:400 130px/1 "Black Han Sans","Gowun Dodum",sans-serif;color:#fff;text-shadow:0 0 30px var(--c);pointer-events:none}
 .cnt.go{animation:ch .7s ease-out}
 .row2{display:flex;gap:10px}
 .ans{min-height:3.2em;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;font:800 24px/1.4 "Nanum Myeongjo",serif;max-width:24em}
@@ -129,12 +162,12 @@ body.pr #prBar{display:block}
 .chip2{font:700 20px "Gowun Dodum",sans-serif;min-height:56px;padding:8px 18px;border-radius:16px;border:2px solid var(--c);background:#ffffff12;color:#fff;cursor:pointer}
 .chip2.ok{opacity:.25}.chip2.no{animation:shake .4s}
 @keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
-.who{font:800 26px "Nanum Myeongjo",serif}
+.who{font:400 28px "Black Han Sans","Gowun Dodum",sans-serif}
 .bread{background:none;border:0;padding:0;width:min(80vw,40vh);cursor:pointer;transition:transform .2s,opacity .2s}.bread svg{width:100%;height:auto}.bread:active{transform:scale(.95)}.bread.wait{opacity:.45}
 #mz{flex:1;width:min(100%,460px);min-height:0;border-radius:20px;background:radial-gradient(circle at 50% 10%,color-mix(in srgb,var(--c) 25%,#1c0e33),#120820);border:2px solid #ffffff22;touch-action:none}
 .vs{position:relative;width:min(70vw,38vh);aspect-ratio:1}.vs svg#vsun{width:100%;height:100%;overflow:visible}
 .meter{width:min(80vw,360px);height:16px;border-radius:9px;background:#ffffff1a;overflow:hidden}.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--c),#fff)}
-.gwin{position:absolute;left:50%;top:42%;translate:-50% -50%;font:800 clamp(44px,13vw,72px)/1 "Nanum Myeongjo",serif;color:var(--gold);text-shadow:0 0 30px var(--gold);animation:flipin .7s both;white-space:nowrap;pointer-events:none}
+.gwin{position:absolute;left:50%;top:42%;translate:-50% -50%;font:400 clamp(48px,14vw,78px)/1 "Black Han Sans","Gowun Dodum",sans-serif;color:var(--gold);text-shadow:0 0 30px var(--gold);animation:flipin .7s both;white-space:nowrap;pointer-events:none}
 .album{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:14px auto 0;max-width:640px}.album img{width:min(42vw,220px);border-radius:14px;box-shadow:0 0 24px #0008}
 #cardov{z-index:30;background:#0b0416d9;backdrop-filter:blur(8px);overflow-y:auto;padding:calc(20px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom))}
 .cwrap{min-height:100%;display:grid;place-items:center;perspective:1200px}
@@ -161,14 +194,14 @@ body.pr #prBar{display:block}
 .lines{max-width:34em;margin:10px auto 0;font:800 clamp(19px,4.8vw,24px)/1.55 "Nanum Myeongjo",serif;word-break:keep-all}
 .lines div{opacity:0;transform:translateY(12px);transition:opacity .9s,transform .9s}
 .lines div.on{opacity:1;transform:none;text-shadow:0 0 18px var(--c)}
-.amen{font:800 clamp(52px,16vw,96px)/1.1 "Nanum Myeongjo",serif;color:var(--gold);margin:16px 0 4px;opacity:0;transform:scale(.3);transition:opacity 1s,transform 1.2s cubic-bezier(.2,1.6,.4,1);text-shadow:0 0 40px #ffd23f}
+.amen{font:400 clamp(60px,18vw,110px)/1.1 "Black Han Sans","Gowun Dodum",sans-serif;color:var(--gold);margin:16px 0 4px;opacity:0;transform:scale(.3);transition:opacity 1s,transform 1.2s cubic-bezier(.2,1.6,.4,1);text-shadow:0 0 40px #ffd23f}
 .amen.on{opacity:1;transform:none}
 .stamp{color:var(--mut);opacity:0;transition:opacity 1s}.stamp.on{opacity:1}
 
 .panel{z-index:40;background:#0b0416cc;display:none;place-items:center;padding:16px}
 .panel.on{display:grid}
 .box{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:22px;width:min(100%,420px);display:grid;gap:10px}
-.box h3{margin:0 0 4px;font:800 22px "Nanum Myeongjo",serif}
+.box h3{margin:0 0 4px;font:400 24px "Black Han Sans","Gowun Dodum",sans-serif;letter-spacing:.02em}
 .box p{margin:0;color:var(--mut);font-size:15px}
 
 #qrv{z-index:45;background:#f6f2ea;color:#1b1030;overflow-y:auto}
@@ -182,7 +215,7 @@ body.pr #prBar{display:block}
 #nope{position:fixed;left:50%;top:50%;translate:-50% -50%;scale:.6;opacity:0;pointer-events:none;z-index:58;width:min(86vw,360px);background:radial-gradient(circle at 50% 0,#3a3346,#14101c);border:2px solid #8a8296;border-radius:22px;padding:18px 18px 14px;text-align:center;color:#eee;box-shadow:0 10px 40px #000a;transition:scale .35s cubic-bezier(.3,1.6,.5,1),opacity .25s}
 #nope.on{scale:1;opacity:1;pointer-events:auto;animation:nshake .5s .1s}
 #nope .nx{font-size:44px;line-height:1;color:#ff6b7d;text-shadow:0 0 18px #ff6b7d88}
-#nope b{display:block;font-size:24px;margin:6px 0 4px}
+#nope b{display:block;font:400 28px "Black Han Sans","Gowun Dodum",sans-serif;margin:6px 0 4px}
 #nope p{margin:4px 0;font-size:15px}
 #nope .rq{color:#ffe08a;font-size:14px}
 #nope small{opacity:.6;font-size:12px}
@@ -190,14 +223,14 @@ body.pr #prBar{display:block}
 #toast{position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top));translate:-50% -150%;background:#000c;color:#fff;padding:12px 20px;border-radius:99px;z-index:60;transition:translate .4s;font-weight:700;max-width:92vw;text-align:center}
 #toast.on{translate:-50% 0}
 @media(max-width:520px){.how{grid-template-columns:minmax(0,1fr)}.how div{display:flex;gap:10px;text-align:left;align-items:baseline}}
-.btn.big{font-size:20px;min-height:58px;padding:12px 40px}
+.btn.big{font-size:23px;background:linear-gradient(180deg,#fff1a0,#ffd23f 45%,#ffab1f);box-shadow:0 4px 0 #b06a00,0 0 30px #ffd23f77;min-height:58px;padding:12px 40px}
 .chip{margin-top:12px;background:#ffffff14;border:1px solid var(--line);color:var(--ink);font:inherit;font-size:15px;border-radius:99px;min-height:44px;padding:6px 16px;cursor:pointer}
 .tno{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .tno button{font:inherit;font-size:20px;font-weight:700;min-height:56px;border-radius:14px;border:2px solid var(--line);background:#0003;color:var(--ink);cursor:pointer}
 .tno button.on{background:var(--gold);color:#2b1500;border-color:var(--gold)}
 .warn2{color:#ff8fa8;min-height:1.2em}
 .pbox{--c:#fff;text-align:center;border:3px solid var(--c);box-shadow:0 0 40px color-mix(in srgb,var(--c) 50%,transparent)}
-.pbox .big{font:800 64px/1 "Nanum Myeongjo",serif;color:var(--gold);margin:4px 0}
+.pbox .big{font:400 72px/1 "Black Han Sans","Gowun Dodum",sans-serif;color:var(--gold);margin:4px 0}
 .pbox svg{width:min(60vw,220px);height:auto;margin:auto;display:block}
 .pbox .code{font-size:15px;color:var(--mut)}.pbox .code b{font-size:26px;color:var(--ink);letter-spacing:.08em}
 #team input{font:inherit;font-size:18px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:#0004;color:var(--ink);width:100%}
@@ -221,12 +254,12 @@ body.pr #prBar{display:block}
 #qgrid{display:grid;justify-items:center;gap:24px;margin-top:20px}
 .poster{--c:#888;width:min(100%,560px);background:#fff;border:10px solid #120820;border-radius:8px;padding:5% 6%;display:grid;gap:12px;color:#120820;box-shadow:0 6px 24px #0002}
 .poster .ph{display:flex;justify-content:space-between;align-items:center;border-bottom:4px solid var(--c);padding-bottom:8px}
-.poster .ph span{font:800 clamp(18px,4vw,26px) "Nanum Myeongjo",serif}
-.poster .ph b{font:800 clamp(30px,7vw,48px)/1 "Nanum Myeongjo",serif;color:var(--c);-webkit-text-stroke:1.5px #120820}
+.poster .ph span{font:400 clamp(20px,4.4vw,28px) "Black Han Sans","Gowun Dodum",sans-serif;letter-spacing:.03em}
+.poster .ph b{font:400 clamp(32px,7.5vw,52px)/1 "Black Han Sans","Gowun Dodum",sans-serif;color:var(--c);-webkit-text-stroke:1.5px #120820}
 .poster .art{width:100%;aspect-ratio:1;display:block}
 .poster{position:relative}.poster .pid{position:absolute;right:10px;bottom:4px;font-size:9px;color:#bbb;letter-spacing:.5px}
 .poster .pf{display:grid;grid-template-columns:minmax(0,1fr) 26%;gap:14px;align-items:center}
-.poster .pf b{display:block;font:800 clamp(22px,5vw,32px)/1.2 "Nanum Myeongjo",serif}
+.poster .pf b{display:block;font:400 clamp(24px,5.4vw,34px)/1.2 "Black Han Sans","Gowun Dodum",sans-serif}
 .poster .pf p{margin:4px 0 0;font-size:clamp(13px,2.6vw,16px);line-height:1.45}
 .poster .pq{text-align:center}
 .poster .pq img{width:100%;image-rendering:pixelated;display:block}
@@ -237,10 +270,12 @@ body.pr #prBar{display:block}
 </style>
 </head>
 <body>
+<div id="splash" role="button" aria-label="프레이 GO 시작하기"><div class="rays"></div><svg class="rw" id="rwS" viewBox="-100 -100 200 200" aria-hidden="true"></svg><div class="in"><div class="logo"><span class="lp">프레이</span><span class="lg">GO</span><span class="sp">✦</span></div><div><span class="ribbon">잃어버린 주기도문을 찾아라!</span></div><div class="tap">화면을 눌러 시작해요</div></div><div class="fl"></div></div>
 <div id="prBar">선생님 연습 모드 · 연습 기록은 따로 저장돼요</div>
 <main id="home">
   <header>
-    <h1>빛의 조각을 찾아라</h1>
+    <h1 class="logo" aria-label="프레이 GO"><span class="lp">프레이</span><span class="lg">GO</span><span class="sp">✦</span></h1>
+    <div><span class="ribbon">잃어버린 주기도문을 찾아라!</span></div>
     <p class="sub">교회 곳곳에 흩어진 주기도문 여덟 조각을 찾아 장미창을 밝혀 주세요.</p>
     <button class="chip" id="teamChip"></button>
   </header>
@@ -1010,7 +1045,7 @@ async function makeQR(){
  try{await loadQR()}catch(e){g.innerHTML='<p>QR 도구를 불러오지 못했어요.</p>';return}
  const L=P.map((p,i)=>({p,i,code:p.code,img:'p'+(i+1),k:p.code})).concat(P.map((p,i)=>({p,i,code:DC[i],img:'d'+(i+1),k:DC[i]}))).concat([{p:{c:GOLD.c},i:-1,code:GOLD.code,img:'g',k:GOLD.code}]);
  g.innerHTML=L.map(({p,i,code,img,k})=>{const q=qrcode(0,'M');q.addData(base+'#'+code);q.make();return `<section class="poster" style="--c:${p.c}">
-  <div class="ph"><span>주기도문 빛 조각</span><b>${i<0?'★':i+1}</b></div>
+  <div class="ph"><span>프레이 GO</span><b>${i<0?'★':i+1}</b></div>
   <img class="art" src="targets/${img}.png" alt="빛 조각 그림">
   <div class="pf"><div><b>빛 조각이 숨어 있을까요?</b><p>"탐색 시작"을 누르고 이 그림 앞에 멈춰 서서 화면에 비춰 보세요.</p></div>
   <div class="pq"><img alt="QR코드" src="${q.createDataURL(6,2)}"><small>그림이 안 되면<br>이 QR을 비춰요</small></div></div><div class="pid">${k}</div></section>`}).join('');
@@ -1041,6 +1076,17 @@ addEventListener('hashchange',route);
 let last=performance.now();
 function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;stepEnc(dt,now/1000);stepScan(now/1000);if(GT&&GT.step&&!GT.won){GT.t+=dt;GT.step(dt)}drawFx(dt);requestAnimationFrame(loop)}
 render();route();requestAnimationFrame(loop);
+/* ====== 시작 로고 화면 ====== */
+(function(){
+ const sp=document.getElementById('splash');
+ if(location.hash||/[?&]t=1/.test(location.search)){sp.remove();return}
+ try{document.getElementById('rwS').innerHTML=roseSVG('s',()=>1,true).replace(/^<svg[^>]*>|<\/svg>$/g,'')}catch(e){}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>sp.classList.add('go')));
+ setTimeout(()=>{try{burst(innerWidth/2,innerHeight*.45,'#ffd23f',.9);rings.push({x:innerWidth/2,y:innerHeight*.45,r:20,v:1100,l:1,m:1,w:10,c:'#ffe680'})}catch(e){}},800);
+ let done=false;const close=()=>{if(done)return;done=true;try{ac();[784,988,1175,1568].forEach((f,k)=>tone(f,k*.08,.8,'triangle',.07))}catch(e){}sp.classList.add('out');setTimeout(()=>sp.remove(),700)};
+ sp.addEventListener('click',close);
+ setTimeout(()=>{if(!done){done=true;sp.classList.add('out');setTimeout(()=>sp.remove(),700)}},6000);
+})();
 if(/[?&]t=1/.test(location.search))window.__T={openGate,st:()=>st,render,save,curT};
 }
 </script>
