@@ -741,7 +741,7 @@ function flyGem(from,to,c,big){return new Promise(res=>{const d=document.createE
 async function sRun(t){
  if(sBusy||SG.done.includes(t))return;sBusy=true;ac();sDraw();
  const b=$(`#sTeams [data-t="${t}"]`);b.classList.add('run');const br=b.getBoundingClientRect(),from=[br.left+br.width/2,br.top+br.height/2];
- sCap(`<small>${t}조 기사단, 앞으로!</small>찾아온 보석을 왕관에 바쳐요`);chime();await sWait(SG.slow?2600:1400);
+ sCap(`<small>${t}조 기사단, 앞으로!</small>우리가 찾은 기도를 함께 고백해요`);chime();await sWait(SG.slow?2600:1400);
  const first=!SG.done.length;
  for(let i=0;i<8;i++){const p=P[i];
   if(SG.slow)sCap(`<small>${i+1}번 보석 · 다 함께 외쳐요!</small>${esc(p.t)}`,p.c);
@@ -768,7 +768,7 @@ async function sFinale(){
  const fw=setInterval(()=>{burst(R(W*.1,W*.9),R(H*.1,H*.6),P[Math.floor(R(0,8))].c,.7)},420);setTimeout(()=>clearInterval(fw),7000);
  await sWait(7200);sCap('<small>킹스랜드 왕관 완성!</small>나라와 권세와 영광이 아버지께 영원히','#ffd23f');sBusy=false;sDraw();
 }
-function stageOn(){document.body.classList.add('stage');sDraw();if(SG.done.length>=5)sCap('<small>킹스랜드 왕관 완성!</small>나라와 권세와 영광이 아버지께 영원히','#ffd23f');else sCap('<small>본당에 모두 모였나요?</small>조별로 앞으로 나와 보석을 바쳐요')}
+function stageOn(){document.body.classList.add('stage');sDraw();if(SG.done.length>=5)sCap('<small>킹스랜드 왕관 완성!</small>나라와 권세와 영광이 아버지께 영원히','#ffd23f');else sCap('<small>본당에 모두 모였나요?</small>조별로 앞으로 나와 찾은 기도를 함께 고백해요')}
 $('#sTeams').addEventListener('click',e=>{const b=e.target.closest('button');if(b)sRun(+b.dataset.t)});
 $('#sSlow').addEventListener('click',()=>{SG.slow=!SG.slow;sSave();sDraw()});
 $('#sFull').addEventListener('click',()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}});
