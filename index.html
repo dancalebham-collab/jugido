@@ -152,7 +152,7 @@ body.pr #prBar{display:block}
 .bread.pop svg{animation:bpop .35s ease-out}@keyframes bpop{0%{transform:scale(1)}35%{transform:scale(1.18,.85)}70%{transform:scale(.95,1.06)}100%{transform:scale(1)}}
 .ghd{display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 14px 6px}
 #gtt{flex:1;font:400 23px "Black Han Sans","Gowun Dodum",sans-serif;letter-spacing:.02em;color:#fff;text-shadow:0 2px 0 #2a1150,0 0 16px color-mix(in srgb,var(--c) 70%,transparent)}
-#gbody{flex:1;display:flex;flex-direction:column;align-items:center;gap:14px;padding:6px 16px;min-height:0}
+#gbody{flex:1;display:flex;flex-direction:column;align-items:center;gap:12px;padding:6px 16px;min-height:0;overflow-y:auto;overscroll-behavior:contain}
 #gtip{text-align:center;font-weight:700;font-size:17px;padding:10px 16px calc(22px + env(safe-area-inset-bottom));min-height:3.4em}
 .gd{max-width:28em;text-align:center;color:var(--mut);font-size:15.5px;word-break:keep-all}
 .gwhy{max-width:28em;margin:0 auto 10px;padding:10px 14px;border-radius:16px;background:#ffffff10;border:1px solid color-mix(in srgb,var(--c) 60%,transparent);text-align:center;font-size:15px;line-height:1.5;word-break:keep-all;text-wrap:balance}
@@ -171,7 +171,7 @@ body.pr #prBar{display:block}
 .pad{position:relative;width:min(78vw,46vh);aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 45%,transparent),#ffffff08);border:2px dashed #ffffff55;touch-action:none;display:grid;place-items:center}
 .pc{font:400 44px/1 "Black Han Sans","Gowun Dodum",sans-serif;pointer-events:none}
 .fd{position:absolute;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;background:radial-gradient(closest-side,#fff,var(--c) 50%,transparent);pointer-events:none;animation:pulse 1s infinite}
-.cdl{position:relative;width:min(44vw,22vh);aspect-ratio:1/2}.cdl svg#cdl{width:100%;height:100%;overflow:visible}
+.cdl{position:relative;width:min(40vw,18vh);aspect-ratio:1/2;flex:none}.cdl svg#cdl{width:100%;height:100%;overflow:visible}
 .cdl .gring{inset:15% -45% 25%;width:190%;height:60%}
 .tm{font:400 48px/1 "Black Han Sans","Gowun Dodum",sans-serif}.tm.sm{font-size:22px;color:var(--mut)}
 .gph{position:relative;width:min(84vw,44vh);aspect-ratio:3/4;border-radius:20px;overflow:hidden;background:#000;border:3px solid var(--c)}
@@ -480,6 +480,60 @@ body.stage main,body.stage #splash{display:none!important}
 #open.art .ocrown{top:60%;width:min(62vw,310px)}#open.art.s1 .ocrown{transform:translate(-50%,-50%) scale(1)}#open.art .oher{bottom:24%}
 #intro .hwk2{position:absolute;left:0;bottom:0;height:100%;will-change:transform}#intro .hwf{height:100%;aspect-ratio:.402;overflow:hidden;filter:drop-shadow(0 8px 14px #0008)}#intro .hwf img{height:100%;width:auto;display:block;will-change:transform}
 #intro .hwk2 .hfront{position:absolute;bottom:0;height:100%;opacity:0;transform-origin:50% 100%}#intro .hwk2 .hwf{transform-origin:50% 100%}#intro .hwk2.front .hfront{opacity:1;animation:hTin .26s .17s cubic-bezier(.2,.8,.3,1.2) both}#intro .hwk2.front .hwf{animation:hTout .17s ease-in forwards}@keyframes hTout{from{transform:scaleX(var(--d,1))}to{transform:scaleX(0)}}@keyframes hTin{from{transform:scale(0,var(--fs,1))}to{transform:scale(var(--fs,1))}}
+
+/* 조원 차례 */
+.mem{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:4px 0 6px}.mem input{min-width:0;padding:8px 6px;font-size:15px;text-align:center}
+.keeper{text-align:center;margin:8px 0 0;font-size:15px;color:var(--mut)}.keeper b{color:#ffe680}.keeper .link{min-height:32px;font-size:13px}
+.who.sm2{font-size:20px;line-height:1.3;text-align:center}.who.sm2 b{color:#ffe680}
+#hand{z-index:50;background:#0b0416e6;backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px}#hand.on{display:flex}
+#hand .hbox{width:min(100%,380px);text-align:center;background:linear-gradient(170deg,#3a1f6a,#1c0e33);border:2px solid #ffd23f;border-radius:26px;padding:22px 18px;box-shadow:0 0 40px #ffd23f44;animation:hpop .45s cubic-bezier(.2,1.5,.4,1)}
+#hand .hic{font-size:44px;animation:hsw 1.2s ease-in-out infinite}#hand h3{margin:6px 0 2px;font:400 22px "Black Han Sans","Gowun Dodum",sans-serif;color:#e9dcff}
+#hand .hwho{font:400 clamp(30px,9vw,40px)/1.3 "Black Han Sans","Gowun Dodum",sans-serif;color:#ffe680;margin:4px 0 8px;text-shadow:0 0 20px #ffd23f88}
+#hand p{font-size:16px;line-height:1.6;word-break:keep-all;text-wrap:balance;margin:0 0 16px;color:#e9dcff}
+@keyframes hpop{from{transform:scale(.6);opacity:0}}@keyframes hsw{0%,100%{transform:translateX(-10px) rotate(-8deg)}50%{transform:translateX(10px) rotate(8deg)}}
+/* 전령 등장 */
+#hcall{z-index:32;overflow:hidden;background:#140a26}#hcall .hcbg{position:absolute;inset:0}#hcall .hcbg img,#hcall .hcbg svg{width:100%;height:100%;object-fit:cover;display:block;animation:kb2 14s ease-out forwards}
+#hcall .hcdim{position:absolute;inset:0;background:radial-gradient(70% 50% at 50% 38%,transparent,#0b0416cc)}
+#hcall .hcher{position:absolute;left:50%;bottom:calc(210px + env(safe-area-inset-bottom));height:min(42vh,340px);transform:translateX(-50%);animation:hcin .9s cubic-bezier(.2,1.2,.4,1) both}#hcall .hcher .ohi{filter:drop-shadow(0 10px 18px #000a)}
+#hcall .hcgems{position:absolute;left:50%;top:22%;width:0;height:0}
+#hcall .hcgems i{position:absolute;width:30px;height:30px;margin:-15px;clip-path:polygon(50% 0,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%);background:radial-gradient(circle at 35% 30%,#fff,var(--c) 55%,#000 130%);filter:drop-shadow(0 0 10px var(--c));transform:rotate(var(--a)) translateY(calc(-1*min(34vw,150px))) rotate(calc(-1*var(--a)));animation:hcg 2.4s var(--d) ease-in-out infinite, hcgin .8s var(--d) cubic-bezier(.2,1.5,.4,1) both}
+@keyframes hcg{50%{translate:0 -8px}}@keyframes hcgin{from{opacity:0;scale:.2}}@keyframes hcin{from{transform:translate(-50%,40px);opacity:0}}
+#hcall .hcbox{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));width:min(calc(100% - 28px),560px);background:#fffaf0;color:#2b1a0c;border-radius:22px;padding:22px 16px 14px;box-shadow:0 0 0 4px #ffd23f,0 10px 40px #000a;text-align:center}
+#hcall .inm{position:absolute;top:-16px;left:18px;font:400 16px "Black Han Sans","Gowun Dodum",sans-serif;background:#ffd23f;color:#2b1500;padding:4px 14px;border-radius:999px}
+#hcall p{margin:2px 0 12px;font-size:clamp(16px,4.4vw,19px);line-height:1.55;word-break:keep-all}#hcall p .sl{display:block;text-wrap:balance}#hcall p b{color:#7b3fd0}
+/* 암호 풀기 */
+.cph{display:flex;align-items:center;justify-content:center;gap:6px;width:min(100%,460px)}#cCrown{width:min(36vw,160px);aspect-ratio:1;overflow:visible;flex:none;margin:-14px 0 -22px}
+.cwho{font:400 21px/1.25 "Black Han Sans","Gowun Dodum",sans-serif;text-align:center}.cwho small{display:block;font:700 13px "Gowun Dodum",sans-serif;color:var(--mut)}.cwho b{color:#ffe680}
+.scroll{position:relative;width:min(100%,460px);background:linear-gradient(180deg,#fbf1d6,#efdcae);color:#3a2410;border-radius:14px;padding:8px 10px;box-shadow:inset 0 0 0 2px #c9a35a,inset 0 0 22px #b8894a55,0 0 0 4px #00000022,0 8px 24px #0008;max-height:33vh;overflow-y:auto;overscroll-behavior:contain;flex:none}
+.sl8{display:grid;grid-template-columns:22px minmax(0,1fr);gap:7px;align-items:start;padding:4px 6px;border-radius:9px;font:800 15px/1.4 "Nanum Myeongjo",serif;text-align:left;word-break:keep-all;transition:background .3s}
+.sl8 i{font:700 12px/20px "Gowun Dodum",sans-serif;font-style:normal;width:20px;height:20px;margin-top:1px;border-radius:50%;background:#cbb894;color:#fff;text-align:center;transition:background .4s,box-shadow .4s}
+.sl8 .ph{color:#b9a070;letter-spacing:2px;margin-left:4px}.sl8 .dec{font-weight:800}.sl8.now{background:#ffffff8c;box-shadow:inset 0 0 0 2px var(--c)}
+.sl8.done i{background:var(--c);box-shadow:0 0 10px var(--c)}.sl8.done{animation:sdone .8s}.sl8.done .ph{display:none}@keyframes sdone{30%{background:color-mix(in srgb,var(--c) 40%,#fff)}}
+.ctiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;width:min(100%,460px)}
+.ctile{font:800 16px/1.2 "Nanum Myeongjo",serif;padding:10px 12px 10px 9px;border-radius:12px;border:2px solid #c9a35a;background:linear-gradient(180deg,#3d2366,#23113f);color:#ffefc2;box-shadow:0 3px 0 #120822,0 0 14px #ffd23f2a;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;cursor:pointer;animation:ctin .4s backwards}
+.ctile em{font-style:normal;color:#ffd23f;font-size:13px;opacity:.85}.ctile:active{transform:translateY(2px)}
+.ctile:nth-child(2){animation-delay:.05s}.ctile:nth-child(3){animation-delay:.1s}.ctile:nth-child(4){animation-delay:.15s}.ctile:nth-child(5){animation-delay:.2s}.ctile:nth-child(6){animation-delay:.25s}.ctile:nth-child(7){animation-delay:.3s}.ctile:nth-child(8){animation-delay:.35s}
+@keyframes ctin{from{opacity:0;transform:translateY(14px) scale(.8)}}
+.ctile.ok{animation:ctok .4s forwards;pointer-events:none}@keyframes ctok{to{opacity:0;transform:translateY(-26px) scale(1.25)}}
+.ctile.no{animation:ctno .4s;border-color:#ff6b6b}@keyframes ctno{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.ctile.hint{animation:cth 1s ease-in-out infinite;border-color:#ffe680}@keyframes cth{50%{box-shadow:0 0 22px #ffe680,0 3px 0 #120822;transform:scale(1.06)}}
+.flygem{position:fixed;left:0;top:0;width:28px;height:28px;margin:-14px;z-index:45;pointer-events:none;clip-path:polygon(50% 0,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%);background:radial-gradient(circle at 35% 30%,#fff,var(--c) 55%,#000 130%);filter:drop-shadow(0 0 12px var(--c))}
+@media (max-height:720px){.scroll{max-height:27vh}#cCrown{width:min(30vw,124px)}.ctile{font-size:15px;padding:8px 10px 8px 8px}.sl8{font-size:14px}}
+/* 완성 화면 */
+#fin .fttl{font:400 clamp(26px,7.5vw,38px)/1.2 "Black Han Sans","Gowun Dodum",sans-serif;background:linear-gradient(180deg,#fffbe0,#ffd23f 55%,#ff9a1f);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #3a1d00) drop-shadow(0 0 18px #ffd23f88);opacity:0;transform:translateY(-10px) scale(.9);transition:opacity .8s,transform .9s cubic-bezier(.2,1.5,.4,1);margin-top:4px}#fin .fttl.on{opacity:1;transform:none}
+#fin .pscroll{position:relative;width:min(100%,520px);margin:6px auto 0;padding:22px 18px 18px;background:linear-gradient(180deg,#fdf5df,#f1e0b6 60%,#e8d29f);color:#3a2410;border-radius:18px;box-shadow:inset 0 0 0 2px #c9a35a,inset 0 0 0 7px #fdf5df,inset 0 0 0 8px #c9a35a88,inset 0 0 40px #b8894a55,0 14px 40px #000b;opacity:0;transform:translateY(20px)}
+#fin .pscroll.on{animation:pscr 1s .2s cubic-bezier(.2,1,.3,1) forwards}@keyframes pscr{to{opacity:1;transform:none}}
+#fin .pscroll::before,#fin .pscroll::after{content:"❦";position:absolute;top:8px;color:#b8862a;font-size:18px}#fin .pscroll::before{left:14px}#fin .pscroll::after{right:14px;transform:scaleX(-1)}
+#fin .pst{font:800 15px "Nanum Myeongjo",serif;letter-spacing:.4em;color:#8a5a1b;margin-bottom:8px}
+#fin .lines{margin:0;font:800 clamp(17px,4.6vw,21px)/1.6 "Nanum Myeongjo",serif;text-align:left}
+#fin .lines div{display:grid;grid-template-columns:18px minmax(0,1fr);gap:9px;align-items:start;padding:3px 2px;opacity:0;transform:translateX(-10px);filter:blur(4px);transition:opacity .9s,transform .9s,filter .9s;text-shadow:none}
+#fin .lines div.on{opacity:1;transform:none;filter:none;text-shadow:none}
+#fin .lines div i{width:14px;height:14px;margin-top:.45em;clip-path:polygon(50% 0,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%);background:radial-gradient(circle at 35% 30%,#fff,var(--c) 55%,#000 130%);filter:drop-shadow(0 0 4px var(--c))}
+#fin .lines div span{text-wrap:pretty;word-break:keep-all}#fin .lines div.on span{background:linear-gradient(transparent 72%,color-mix(in srgb,var(--c) 30%,transparent) 72%)}
+#fin .fnote{width:min(100%,460px);margin:12px auto 0;padding:14px 16px;border-radius:18px;text-align:center;opacity:0;transform:translateY(16px) scale(.96);transition:opacity .7s,transform .8s cubic-bezier(.2,1.4,.4,1)}#fin .fnote.on{opacity:1;transform:none}
+#fin .fnote b{display:block;font:400 clamp(20px,5.6vw,25px)/1.3 "Black Han Sans","Gowun Dodum",sans-serif;margin-bottom:4px}#fin .fnote span{display:block;font-size:15px;line-height:1.6;word-break:keep-all;text-wrap:balance}#fin .fnote q{font-weight:800;color:#fff}
+#fin .fnote.gold{background:linear-gradient(160deg,#5a3d00,#2a1a00);border:2px solid #ffc61a;box-shadow:0 0 30px #ffc61a55;color:#ffeeb0}#fin .fnote.gold b{color:#ffd23f}#fin .fnote.gold.on{animation:fgld 2.4s 1s ease-in-out infinite}@keyframes fgld{50%{box-shadow:0 0 50px #ffc61aaa}}
+#fin .fnote.go{background:linear-gradient(160deg,#ffffff,#efe6ff);border:3px solid #9a6bff;color:#2b1a4a;box-shadow:0 0 0 4px #9a6bff33,0 10px 30px #000a}#fin .fnote.go b{color:#5a2db0;font-size:clamp(22px,6.4vw,28px)}
 </style>
 </head>
 <body>
@@ -498,7 +552,7 @@ body.stage main,body.stage #splash{display:none!important}
     <button class="chip chb" id="charChip"></button>
   </section>
   <div class="prog" id="prog"></div>
-  <div class="cta"><button class="btn big" id="goBtn">탐색 시작</button></div>
+  <div class="cta"><button class="btn big" id="goBtn">탐색 시작</button></div><div class="keeper" id="keeper"></div>
   <h2 id="places">지금 찾을 보물</h2>
   <p class="note" id="modeNote"></p>
   <div class="places" id="list"></div>
@@ -534,19 +588,25 @@ body.stage main,body.stage #splash{display:none!important}
 <section id="cardov" class="ov"><div class="cwrap"><article class="card" id="card"></article></div></section>
 
 <section id="fin" class="ov" aria-label="주기도문 완성">
+  <div class="fttl" id="fttl">킹스랜드 왕관 완성!</div>
   <svg id="rose2" viewBox="-100 -100 200 200"></svg>
-  <div class="lines" id="lines"></div>
+  <div class="pscroll"><div class="pst">✦ 주기도문 ✦</div><div class="lines" id="lines"></div></div>
   <div class="amen" id="amen">아멘</div>
+  <div class="fnote gold" id="fnGold"></div>
+  <div class="fnote go" id="fnGo"></div>
   <div class="album" id="album"></div>
   <p class="stamp" id="stamp"></p>
   <button class="btn" id="finClose" style="margin-top:14px">처음 화면으로</button>
 </section>
 
+<section id="hand" class="ov"><div class="hbox"><div class="hic">🔄📱</div><h3 id="hT"></h3><div class="hwho" id="hW"></div><p id="hD"></p><button class="btn big" id="hOk"></button></div></section>
+<section id="hcall" class="ov" aria-label="전령"><div class="hcbg" id="hcBg"></div><div class="hcdim"></div><div class="hcgems" id="hcGems"></div><div class="hcher" id="hcHer"></div><div class="hcbox"><div class="inm">왕의 전령</div><p id="hcTxt"></p><button class="btn big" id="hcGo">🔓 암호 풀기 시작</button></div></section>
 <section id="team" class="ov panel"><form class="box" id="teamForm">
   <h3>우리는 몇 조?</h3>
   <div class="tno" id="tnoBox"></div>
   <p>우리 조는 몇 명이에요?</p>
   <div class="stp"><button type="button" id="szM" aria-label="한 명 빼기">−</button><b id="szV">5명</b><button type="button" id="szP" aria-label="한 명 더하기">+</button></div>
+  <p>조원 이름 <small>(돌아가며 휴대폰을 맡을 순서예요. 안 적으면 "1번 친구"처럼 불러요)</small></p><div class="mem" id="memBox"></div>
   <p>조 별명도 있으면 적어 주세요. (안 적어도 돼요)</p>
   <input id="teamIn" maxlength="16" placeholder="예: 빛나는 조" autocomplete="off">
   <p class="warn2" id="tnoWarn"></p>
@@ -743,8 +803,70 @@ function nopeAt(k,x,y,kind){
  showNope(k,kind);
 }
 
+/* ====== 조원 차례 (휴대폰 담당 돌리기) ====== */
+const FIN_ROOM='1예배실';
+function memN(){return Math.max(2,Math.min(10,st.size||5))}
+function curTurn(){const n=memN();return (((st.turn||0)%n)+n)%n}
+function memName(k){const n=memN();k=k==null?curTurn():(((k%n)+n)%n);const v=(st.mem||[])[k];return v&&String(v).trim()?String(v).trim():`${k+1}번 친구`}
+const ig=w=>{const c=w.charCodeAt(w.length-1)-0xAC00;return c>=0&&c%28?'이':'가'};
+function passTurn(){st.turn=(curTurn()+1)%memN();save();return curTurn()}
+let handCb=null;
+function handOff(msg,cb,title){const nm=memName();$('#hT').textContent=title||'휴대폰을 건네요!';$('#hW').innerHTML=`👉 <b>${esc(nm)}</b>`;$('#hD').innerHTML=msg;$('#hOk').textContent=`✋ ${nm}${ig(nm)} 받았어요`;handCb=cb;if(GT)GT.hold=true;$('#hand').classList.add('on');ping(1046);buzz([30,40,30])}
+$('#hOk').addEventListener('click',()=>{ac();$('#hand').classList.remove('on');if(GT)GT.hold=false;ping(1319);const c=handCb;handCb=null;c&&c()});
+function scanTurn(go){const k=st.got.length;if(st.sk===k)return go();if(st.sk!=null)passTurn();st.sk=k;save();render();
+ handOff(`<b>${k+1}번째 보석</b>은 이 친구가 휴대폰을 들고 찾아요.<br>다른 친구들은 수수께끼를 함께 풀고 길을 안내해 주세요!`,go,'이번 보석 담당')}
+
+/* ====== 보석을 다 모으면: 전령 등장 ====== */
+const HCALL=['와! 여덟 보석을 모두 찾았어요!','이제 보석을 <b>순서대로</b> 왕관에 넣어 볼까요?','그런데 보석에 새겨진 말씀이 <b>암호</b>로 뒤섞여 있어요.','조원이 돌아가며 한 구절씩 암호를 풀어 주세요!'];
+let hcNext=null;
+function openHerald(next){hcNext=next;const o=$('#hcall');
+ $('#hcBg').innerHTML=bgOK.throne?`<img src="${OPEN_BG.throne}" alt="">`:throneSVG();
+ const h=$('#hcHer');h.innerHTML='<div class="ohi"></div>';heraldFrames(h.querySelector('.ohi'));
+ $('#hcGems').innerHTML=P.map((p,i)=>`<i style="--c:${p.c};--a:${(-150+i*300/7).toFixed(1)}deg;--d:${(i*.12).toFixed(2)}s"></i>`).join('');
+ $('#hcTxt').innerHTML=HCALL.map(x=>`<span class="sl">${x}</span>`).join('');
+ o.classList.add('on');chime();setTimeout(()=>burst(innerWidth/2,innerHeight*.3,'#ffd23f',.6),300)}
+$('#hcGo').addEventListener('click',()=>{ac();$('#hcall').classList.remove('on');const n=hcNext;hcNext=null;n&&n()});
+
+/* ====== 마지막 관문: 주기도문 암호 풀기 ====== */
+const FR=[['하늘에 계신','우리 아버지여'],['이름이','거룩히 여김을','받으시오며'],['나라이','임하옵시며'],['뜻이 하늘에서','이룬 것 같이','땅에서도','이루어지이다'],['오늘날 우리에게','일용할 양식을','주옵시고'],['우리가 우리에게','죄 지은 자를','사하여 준 것 같이','우리 죄를','사하여 주옵시고'],['우리를 시험에','들게 하지 마옵시고','다만 악에서','구하옵소서'],['대개 나라와','권세와 영광이','아버지께 영원히','있사옵나이다']];
+const GLY='✦✧◆◇❖✶✷✸✹❂☼✺♢⟡';
+function decode(el,txt){let k=0;const n=txt.length;const tm=setInterval(()=>{k++;el.textContent=[...txt].map((c,j)=>c===' '||j<k*n/8?c:GLY[Math.floor(Math.random()*GLY.length)]).join('');if(k>=8){clearInterval(tm);el.textContent=txt}},45)}
+function gCipher(T){
+ let ph=0,at=0,busy=false,miss=0;
+ gbody.innerHTML=`<div class="cph"><svg id="cCrown" viewBox="-100 -100 200 200"></svg><div class="cwho" id="cWho"></div></div>
+ <div class="scroll" id="cScr">${P.map((p,i)=>`<div class="sl8" data-i="${i}" style="--c:${p.c}"><i>${i+1}</i><span class="tw"><span class="tx"></span><span class="ph">${'✦ '.repeat(FR[i].length).trim()}</span></span></div>`).join('')}</div>
+ <div class="ctiles" id="cTiles"></div>`;
+ const crown=()=>{$('#cCrown').innerHTML=crownSVG('cq',i=>i<ph?1:0,false,'')};
+ const who=()=>{$('#cWho').innerHTML=`<small>${ph+1}번째 구절</small>🔓 <b>${esc(memName())}</b> 차례`};
+ const line=()=>document.querySelector(`.sl8[data-i="${ph}"]`);
+ const deal=()=>{const need=FR[ph].map((t,k)=>({t,k}));const pool=FR.flatMap((f,i)=>i===ph?[]:f).filter(t=>!FR[ph].includes(t));const dec=[];const nd=Math.max(2,Math.min(3,7-need.length));
+  while(dec.length<nd&&pool.length){const j=Math.floor(Math.random()*pool.length);dec.push({t:pool.splice(j,1)[0],k:-1})}
+  let all=need.concat(dec).sort(()=>Math.random()-.5);if(all[0].k===0)all.push(all.shift());
+  $('#cTiles').innerHTML=all.map(x=>`<button class="ctile" data-k="${x.k}"><em>${GLY[Math.floor(Math.random()*GLY.length)]}</em>${esc(x.t)}</button>`).join('');
+  document.querySelectorAll('.sl8').forEach((e,i)=>e.classList.toggle('now',i===ph));line().scrollIntoView({block:'nearest',behavior:'smooth'});miss=0;who();gTip('이 구절의 첫 암호 조각부터 눌러요')};
+ crown();deal();
+ $('#cTiles').addEventListener('click',e=>{const b=e.target.closest('.ctile');if(!b||b.disabled||busy)return;ac();const k=+b.dataset.k,r=b.getBoundingClientRect();
+  if(k===at){b.disabled=true;b.classList.add('ok');document.querySelectorAll('.ctile.hint').forEach(x=>x.classList.remove('hint'));
+   const L=line(),tx=L.querySelector('.tx'),s=document.createElement('b');s.className='dec';tx.appendChild(document.createTextNode(at?' ':''));tx.appendChild(s);decode(s,FR[ph][at]);
+   at++;L.querySelector('.ph').textContent='✦ '.repeat(FR[ph].length-at).trim();burst(r.left+r.width/2,r.top+r.height/2,P[ph].c,.18);ping(660+at*90);buzz(20);gPulse(.3);miss=0;
+   if(at<FR[ph].length){gTip('좋아요! 다음 암호 조각은?');return}
+   busy=true;gTip('');L.classList.add('done');L.classList.remove('now');
+   setTimeout(()=>{const a=L.querySelector('i').getBoundingClientRect(),slot=document.querySelector(`#cCrown .pt[data-i="${ph}"]`),t=slot?slot.getBoundingClientRect():$('#cCrown').getBoundingClientRect();
+    const g=document.createElement('div');g.className='flygem';g.style.setProperty('--c',P[ph].c);document.body.appendChild(g);
+    const x0=a.left+a.width/2,y0=a.top+a.height/2,x1=t.left+t.width/2,y1=t.top+t.height/2,mx=(x0+x1)/2+(x1>x0?-60:60),my=Math.min(y0,y1)-80;
+    tone(392+ph*60,0,.5,'sine',.06);const an=g.animate([{transform:`translate(${x0}px,${y0}px) scale(.6)`},{transform:`translate(${mx}px,${my}px) scale(1.6) rotate(200deg)`,offset:.55},{transform:`translate(${x1}px,${y1}px) scale(1) rotate(360deg)`}],{duration:900,easing:'cubic-bezier(.4,0,.3,1)'});
+    let tr=setInterval(()=>{const q=g.getBoundingClientRect();add({k:'t',x:q.left+q.width/2,y:q.top+q.height/2,vx:R(-30,30),vy:R(-30,30),dr:.9,g:0,l:.6,m:.6,z:R(8,16),r:0,vr:0,c:P[ph].c})},30);
+    an.onfinish=()=>{clearInterval(tr);g.remove();ph++;crown();burst(x1,y1,P[ph-1].c,.5);gRing(x1,y1,'#ffd23f',500);tone([523,587,659,698,784,880,988,1047][ph-1],0,1.2,'triangle',.1);buzz([40,30,80]);gShake(5);
+     if(ph>=8){gTip('왕관이 완성되었어요!');setTimeout(gateWin,700);return}
+     passTurn();setTimeout(()=>handOff(`보석이 왕관에 쏙! 들어갔어요.<br><b>${ph+1}번째 구절</b> 암호는 이 친구가 풀어요.`,()=>{at=0;busy=false;deal()}),500)}},350)}
+  else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');buzz([60,40,60]);gShake(6);miss++;
+   gTip(k<0?'이 조각은 이 구절이 아니에요. 구절을 떠올려 봐요!':'앗, 암호 순서가 달라요. 조원과 함께 생각해 봐요!');
+   if(miss>=3){const h=document.querySelector(`.ctile[data-k="${at}"]`);if(h)h.classList.add('hint')}}});
+ T.step=()=>{};
+}
+
 /* ====== 마지막 관문: 주기도문 완성 ====== */
-function openQuiz(){openGate(8,()=>{st.quiz=1;save();render();setTimeout(finale,300)})}
+function openQuiz(){openHerald(()=>openGate(8,()=>{st.quiz=1;save();render();setTimeout(finale,300)}))}
 /* ====== 숨은 황금 보석 ====== */
 function goldCard(){
  if(!st.fin)return '';
@@ -798,7 +920,7 @@ function render(fresh){
  if(myPhotos().length)h+=`<button class="btn ghost galBtn" id="galBtn">📸 우리 조 미션 사진 (${myPhotos().length}장)</button>`;
  $('#list').innerHTML=h;
  mapRender(fresh);{const c=CHARS[st.char];$('#charChip').innerHTML=c?`${c.ai} ${c.t} ${c.n}`:'🙋 인물 고르기'}
- $('#places').style.display=(cur!=null&&!got(cur))?'':'none';
+ $('#places').style.display=(cur!=null&&!got(cur))?'':'none';{const kp=$('#keeper');if(kp)kp.innerHTML=st.tno&&st.got.length<8?`📱 지금 휴대폰 담당: <b>${esc(memName())}</b> <button class="link" data-mem="1">조원 이름 바꾸기</button>`:''}
  if(fresh!=null){const el=$(`#rose .pt[data-i="${fresh}"]`);if(el){el.classList.add('fresh');setTimeout(()=>{const r=el.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,P[fresh].c,.45)},250)}}
 }
 $('#nope').addEventListener('click',()=>{clearTimeout(nopeT);$('#nope').classList.remove('on')});
@@ -806,18 +928,18 @@ $('#list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 $('#goBtn').addEventListener('click',()=>{
  if(st.got.length===8)return st.quiz?finale():openQuiz();
  if(inFrame){toast('미리보기에서는 카메라를 쓸 수 없어요. 아래 "여기서 찾기"로 체험해 보세요');$('#places').scrollIntoView({behavior:'smooth'});return}
- reqOri();askTeam(openScan);
+ reqOri();askTeam(()=>scanTurn(openScan));
 });
 let teamNext=null;
 let tnoPick=0,szPick=5;
-const szRender=()=>{$('#szV').textContent=szPick+'명'};
+const szRender=()=>{$('#szV').textContent=szPick+'명';const box=$('#memBox');if(!box)return;const old=[...box.querySelectorAll('input')].map(i=>i.value),src=old.length?old:(st.mem||[]);box.innerHTML=Array.from({length:szPick},(_,k)=>`<input maxlength="8" placeholder="${k+1}번 친구" value="${esc(src[k]||'')}" autocomplete="off">`).join('')};
 $('#szM').addEventListener('click',()=>{szPick=Math.max(2,szPick-1);szRender()});$('#szP').addEventListener('click',()=>{szPick=Math.min(10,szPick+1);szRender()});
 function tnoRender(){$('#tnoBox').innerHTML=[1,2,3,4,5].map(n=>`<button type="button" data-n="${n}" class="${tnoPick===n?'on':''}">${n}조</button>`).join('')}
 $('#tnoBox').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tnoPick=+b.dataset.n;$('#tnoWarn').textContent='';tnoRender()});
-function askTeam(next){if(st.tno&&next)return next();teamNext=next||null;tnoPick=st.tno||0;tnoRender();szPick=st.size||5;szRender();$('#tnoWarn').textContent='';$('#teamIn').value=st.team||'';$('#team').classList.add('on');setTimeout(()=>{try{$('#teamIn').focus()}catch(e){}},50)}
-$('#teamChip').addEventListener('click',()=>askTeam(null));
+function askTeam(next){if(st.tno&&next)return next();teamNext=next||null;tnoPick=st.tno||0;tnoRender();szPick=st.size||5;$('#memBox').innerHTML='';szRender();$('#tnoWarn').textContent='';$('#teamIn').value=st.team||'';$('#team').classList.add('on');setTimeout(()=>{try{$('#teamIn').focus()}catch(e){}},50)}
+$('#teamChip').addEventListener('click',()=>askTeam(null));$('#keeper').addEventListener('click',e=>{if(e.target.closest('[data-mem]'))askTeam(null)});
 $('#charChip').addEventListener('click',openChars);
-$('#teamForm').addEventListener('submit',e=>{e.preventDefault();if(!tnoPick){$('#tnoWarn').textContent='몇 조인지 먼저 골라 주세요';return}st.tno=tnoPick;st.size=szPick;st.team=$('#teamIn').value.trim().slice(0,16);save();$('#team').classList.remove('on');render();const n=teamNext;teamNext=null;if(n)n()});
+$('#teamForm').addEventListener('submit',e=>{e.preventDefault();if(!tnoPick){$('#tnoWarn').textContent='몇 조인지 먼저 골라 주세요';return}st.tno=tnoPick;st.size=szPick;st.mem=[...$('#memBox').querySelectorAll('input')].map(i=>i.value.trim().slice(0,8));st.team=$('#teamIn').value.trim().slice(0,16);save();$('#team').classList.remove('on');render();const n=teamNext;teamNext=null;if(n)n()});
 
 /* ====== 미션 사진 모아 보기 ====== */
 let galItems=[],galAll=false,extra=[],slIdx=0,slTimer=null;
@@ -1687,14 +1809,14 @@ function showCard(i,review){
 /* ====== 몸으로 하는 관문 ====== */
 const G=[
  {k:'touch',n:'모두 손 얹기',d:'조원 모두 화면 동그라미 안에 손가락을 올리고 5초 동안 버텨요. 우리는 한 아버지의 가족!'},
- {k:'candle',n:'촛불 지키기',d:'휴대폰을 두 손으로 잡고 10초 동안 흔들리지 않게 들고 있어요. 촛불이 꺼지지 않게 조용히!'},
+ {k:'candle',n:'촛불 릴레이',d:'한 사람씩 휴대폰을 두 손으로 잡고 4초 동안 흔들리지 않게 들고 있다가, 다음 친구에게 조심조심 건네요. 촛불이 꺼지지 않게!'},
  {k:'photo',n:'몸으로 왕관 만들기',d:'조원 모두 몸으로 커다란 왕관 모양을 만들고 사진을 찍어요.',shape:'crown'},
- {k:'order',n:'말씀 순서 맞추기',d:'흩어진 말씀 조각을 순서대로 눌러 구절을 완성해요.',words:['뜻이','하늘에서','이룬 것 같이','땅에서도','이루어지이다']},
+ {k:'order',n:'말씀 순서 맞추기',d:'한 사람이 한 조각씩! 흩어진 말씀 조각을 순서대로 누르고, 누를 때마다 다음 친구에게 건네요.',words:['뜻이','하늘에서','이룬 것 같이','땅에서도','이루어지이다']},
  {k:'relay',n:'나눔 릴레이',d:'휴대폰을 한 사람씩 넘기며 감사한 것 한 가지를 말하고 빵을 눌러 나눠요.'},
  {k:'photo',n:'몸으로 하트 만들기',d:'조원 모두 함께 커다란 하트를 만들고 사진을 찍어요.',shape:'heart'},
- {k:'maze',n:'빛 구슬 미로',d:'휴대폰을 살살 기울여 빛 구슬을 굴려요. 어둠 구멍을 피해서 위쪽 빛까지!'},
+ {k:'maze',n:'빛 구슬 미로 릴레이',d:'한 사람씩 휴대폰을 살살 기울여 빛 구슬을 위쪽 빛까지 굴려요. 도착하면 다음 친구에게! 어둠 구멍은 피해요.'},
  {k:'voice',n:'한목소리 고백',d:'조원 모두 다 같이 큰 소리로 "아멘!"을 외쳐서 빛 게이지를 채워요.'},
- {k:'order',n:'주기도문 완성하기',d:'여덟 보석을 모두 모았어요! 구절을 순서대로 눌러 주기도문을 완성하면 왕관이 빛나요.',words:P.map(p=>p.t)}
+ {k:'cipher',n:'주기도문 암호 풀기',d:'암호 조각을 순서대로 눌러 주기도문을 풀고, 보석을 왕관에 넣어요.'}
 ];
 const GM=[{"why": "하나님은 '우리' 아버지예요. 모두 손을 얹으며 우리가 한 가족임을 기억해요.", "link": "방금 모두 함께 손을 얹었지요? 하나님은 나 혼자가 아니라 '우리' 모두의 아버지예요.", "q": "하나님을 '아버지'라고 부를 수 있어서 좋은 점은 무엇일까요?", "pr": "하나님 아버지, 우리를 자녀 삼아 주셔서 감사해요."}, {"why": "하나님의 이름을 거룩히 여기는 마음은 조용하고 흔들리지 않는 마음이에요. 촛불처럼 마음을 모아요.", "link": "촛불을 지키려고 조용히 마음을 모았지요? 하나님의 이름도 이렇게 소중하고 귀하게 불러요.", "q": "하나님의 이름을 소중히 여기는 사람은 어떻게 말하고 행동할까요?", "pr": "하나님의 이름을 소중히 부르고 높이게 해 주세요."}, {"why": "하나님 나라의 왕은 하나님이세요. 왕관을 만들며 '하나님이 우리 왕이세요!'라고 고백해요.", "link": "몸으로 왕관을 만들었지요? 진짜 왕은 하나님이세요. 하나님이 다스리시는 곳이 하나님 나라예요.", "q": "하나님이 왕이신 나라에서는 친구들끼리 어떻게 지낼까요?", "pr": "하나님 나라가 내 마음과 우리 교회에 임하게 해 주세요."}, {"why": "하나님의 뜻은 말씀 안에서 알 수 있어요. 말씀을 바르게 맞추며 그 뜻을 배워요.", "link": "흩어진 말씀을 바른 순서로 맞췄지요? 내 마음대로가 아니라 하나님 뜻에 맞춰 사는 것이 기도예요.", "q": "오늘 내가 하나님 뜻대로 할 수 있는 일 한 가지는 무엇일까요?", "pr": "내 뜻보다 하나님의 뜻을 따르게 해 주세요."}, {"why": "일용할 양식은 날마다 주시는 하나님의 선물이에요. 감사를 나누며 받은 것을 기억해요.", "link": "감사한 것을 한 가지씩 나눴지요? 먹을 것, 가족, 친구 모두 하나님이 날마다 주시는 선물이에요.", "q": "오늘 받은 것 중에서 누구와 나누고 싶나요?", "pr": "날마다 필요한 것을 주셔서 감사해요. 나누는 사람이 되게 해 주세요."}, {"why": "하나님께 용서받은 우리는 서로 용서하고 사랑해요. 마음을 모아 하트를 만들어요.", "link": "함께 하트를 만들었지요? 하나님이 우리를 용서하셨듯이 우리도 친구를 용서하고 사랑해요.", "q": "내가 먼저 사과하거나 용서해야 할 친구가 있나요?", "pr": "용서해 주신 것처럼 저도 친구를 용서하게 해 주세요."}, {"why": "하나님은 시험과 악에서 우리를 지켜 주세요. 어둠을 피해 빛으로 가는 길을 따라가요.", "link": "어둠 구멍을 피해 빛까지 갔지요? 나쁜 길로 가고 싶을 때 하나님이 붙잡아 빛으로 이끌어 주세요.", "q": "나를 넘어지게 하는 '어둠 구멍'은 무엇일까요? (예: 거짓말, 화내기)", "pr": "시험에 들지 않게 지켜 주시고, 빛의 길로 이끌어 주세요."}, {"why": "나라와 권세와 영광은 모두 하나님의 것이에요. 한목소리로 하나님께 영광을 돌려요.", "link": "다 함께 '아멘!'을 외쳤지요? 모든 영광은 하나님께! 우리의 기도는 하나님을 높이며 끝나요.", "q": "오늘 하루 어떻게 하나님께 영광을 돌릴 수 있을까요?", "pr": "나라와 권세와 영광이 영원히 아버지께 있사옵나이다. 아멘!"}];
 const PKEY=KEY+'-photos';
@@ -1709,7 +1831,7 @@ function openGate(i,done){
  gate.style.setProperty('--c',p.c);
  $('#gtt').textContent=i<8?`관문 ${i+1} · ${g.n}`:`마지막 관문 · ${g.n}`;
  gate.querySelectorAll('.gwin').forEach(e=>e.remove());gbody.innerHTML='';gTip('');gate.classList.add('on');document.body.style.overflow='hidden';
- ({touch:gTouch,candle:gCandle,photo:gPhoto,order:gOrder,relay:gRelay,maze:gMaze,voice:gVoice})[g.k](GT);
+ ({touch:gTouch,candle:gCandle,photo:gPhoto,order:gOrder,relay:gRelay,maze:gMaze,voice:gVoice,cipher:gCipher})[g.k](GT);
  if(GM[i]){const w=document.createElement('div');w.className='gwhy';w.innerHTML=`<b>🔗 왜 이 활동을 할까요?</b><span class="gv">“${esc(p.t)}”</span>${esc(GM[i].why)}`;gbody.prepend(w)}
  {const AK={candle:1,touch:3,relay:3,voice:4,maze:5}[g.k];if(AK!=null&&isC(AK)){const c=CHARS[AK];setTimeout(()=>toast(`${c.ai} ${c.n}의 특기 «${c.an}» 발동!`),500)}}
 }
@@ -1739,7 +1861,7 @@ function gCandle(T){
  gbody.innerHTML=`<div class="gd">${esc(T.g.d)}</div><div class="cdl"><svg viewBox="0 0 100 200" id="cdl"><defs><radialGradient id="fl" cx=".5" cy=".7" r=".6"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#ffe680"/><stop offset=".8" stop-color="#ff9a1f"/><stop offset="1" stop-color="#ff5f1f" stop-opacity="0"/></radialGradient><radialGradient id="fl2" cx=".5" cy=".75" r=".5"><stop offset="0" stop-color="#bfe6ff"/><stop offset="1" stop-color="#5aa8ff" stop-opacity="0"/></radialGradient></defs>
  <circle cx="50" cy="62" r="46" fill="#ffd23f" opacity=".18" id="glow"/><g id="smk"></g><g id="flame"><path id="fp" d="M50 18C60 40 70 52 70 66a20 20 0 0 1-40 0c0-14 10-26 20-48z" fill="url(#fl)"/><ellipse cx="50" cy="74" rx="7" ry="9" fill="url(#fl2)" opacity=".8"/></g>
  <rect x="36" y="86" width="28" height="100" rx="4" fill="#f6ecd8"/><path d="M36 92q6 8 3 20M62 90q-4 10-1 18" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/><rect x="48" y="78" width="4" height="10" fill="#333"/></svg>${ringSVG('cr')}</div>
- <div class="tm" id="ctm">10</div><div class="meter mini"><i id="cm"></i></div><button class="btn" id="cHold" style="display:none">여기를 꾹 누르고 가만히</button>`;
+ <div class="who sm2" id="cwho"></div><div class="tm" id="ctm">4</div><div class="meter mini"><i id="cm"></i></div><button class="btn" id="cHold" style="display:none">여기를 꾹 누르고 가만히</button>`;
  const useSensor=oriOK&&!!ori;let last=null,m=0,hold=null,lean=0,lv=0,life=1,sec=10,smk=[],px=0;
  const hb=$('#cHold');
  if(!useSensor){hb.style.display='block';gTip('흔들림 감지가 없는 기기예요. 버튼을 꾹 누른 채 손을 움직이지 마세요');
@@ -1747,7 +1869,7 @@ function gCandle(T){
   hb.addEventListener('pointermove',e=>{if(hold){hold.d=Math.hypot(e.clientX-hold.x,e.clientY-hold.y);px=(e.clientX-hold.x);if(hold.d>(isC(1)?30:14))hold.ok=false}});
   const u=()=>{hold=null;px=0};hb.addEventListener('pointerup',u);hb.addEventListener('pointercancel',u)}
  else gTip('두 손으로 휴대폰을 잡고 숨을 고르세요');
- const tol=isC(1)?.7:.35;
+ const tol=isC(1)?.7:.35;const K=Math.min(memN(),4),SEC=4,TOT=K*SEC;let seg=0;sec=SEC;const who=()=>{$('#cwho').innerHTML=`🕯️ <b>${esc(memName())}</b> 차례 · ${seg+1} / ${K}`};who();
  T.step=dt=>{let shake=0,tilt=0;
   if(useSensor){if(last){shake=Math.abs(ori.b-last.b)+Math.abs(ori.g-last.g)*.6+Math.abs(wrap(ori.a-last.a))*.3}last={a:ori.a,b:ori.b,g:ori.g};if(mot)shake+=Math.min(3,mot.j*.35);m=m*.85+shake*.15;tilt=-(ori.g||0)}
   else{m=hold?(hold.ok?hold.d/40:2):0;shake=m;tilt=-px*.6}
@@ -1757,7 +1879,7 @@ function gCandle(T){
   lv+=((tgt-lean)*60-lv*9)*dt;lean+=lv*dt;
   const wob=Math.min(1,m/(tol*2.2));
   life=calm?Math.min(1,life+dt*.8):Math.max(.25,life-dt*wob*1.6);
-  if(calm){T.prog+=dt/10}else if(useSensor||hold){T.prog=Math.max(0,T.prog-dt*(isC(1)?.3:.8));gTip(wob>.8?'으악! 촛불이 꺼지려 해요!':'흔들렸어요! 천천히, 가만히')}
+  if(calm){T.prog+=dt/TOT}else if(useSensor||hold){T.prog=Math.max(seg/K,T.prog-dt*(isC(1)?.3:.8)/K);gTip(wob>.8?'으악! 촛불이 꺼지려 해요!':'흔들렸어요! 천천히, 가만히')}
   if(calm)gTip(T.prog>.7?'거의 다 됐어요. 쉿!':'좋아요, 그대로 가만히…');
   const fl=1+Math.sin(T.t*9)*.03+Math.sin(T.t*23)*.02+R(-1,1)*wob*.25,sy=(.55+.45*life)*(1+R(-.1,.3)*wob);
   const f=document.getElementById('flame');if(f)f.setAttribute('transform',`rotate(${lean.toFixed(1)} 50 80) translate(50 80) scale(${(fl*(.8+.2*life)).toFixed(3)} ${sy.toFixed(3)}) translate(-50 -80) skewX(${(R(-1,1)*wob*14).toFixed(1)})`);
@@ -1768,9 +1890,9 @@ function gCandle(T){
   const sg=document.getElementById('smk');if(sg)sg.innerHTML=smk.map(p=>`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${(10-p.l*6).toFixed(1)}" fill="#cfc6e6" opacity="${(p.l*.35).toFixed(2)}"/>`).join('');
   if(wob>.6)buzz(12);
   gPulse(calm?T.prog*.8:wob*.5);
-  const left=Math.max(0,Math.ceil(10-T.prog*10));if(left<sec&&calm){tone(520+(10-left)*60,0,.18,'sine',.05);buzz(10)}sec=left;
+  const left=Math.max(0,Math.ceil(((seg+1)/K-T.prog)*TOT-1e-6));if(left<sec&&calm){tone(520+(SEC-left)*90,0,.18,'sine',.05);buzz(10)}sec=left;
   $('#ctm').textContent=left;setRing('cr',T.prog);$('#cm').style.width=(Math.min(1,wob)*100).toFixed(0)+'%';$('#cm').style.background=wob>.8?'#ff5a5a':wob>.4?'#ffb347':'#7dffb0';
-  if(T.prog>=1)gateWin()};
+  if(T.prog>=(seg+1)/K-1e-6){if(seg+1>=K)gateWin();else{seg++;T.prog=seg/K;sec=SEC;burst(W/2,H*.4,'#ffd23f',.4);ping(1319);passTurn();handOff('촛불을 꺼뜨리지 말고 <b>두 손으로 조심조심</b> 건네요.<br>받은 친구가 4초 동안 가만히 들고 있어요.',()=>{last=null;m=0;life=1;who()})}}};
 }
 
 function gVoice(T){
@@ -1849,9 +1971,9 @@ function gOrder(T){
  if(mix_.every((v,i)=>v===i))mix_.reverse();
  const big=w.length>5;
  gbody.innerHTML=`<div class="gd">${esc(T.g.d)}</div><div class="ans" id="ans">${big?`<span>0 / ${w.length}</span>`:''}</div><div class="chips${big?' big':''}" id="chips">${mix_.map(i=>`<button class="chip2" data-i="${i}">${esc(w[i])}</button>`).join('')}</div>`;
- let at=0;gTip('첫 번째 말씀부터 눌러요');
+ let at=0;gTip('첫 번째 말씀부터 눌러요');const ow=document.createElement('div');ow.className='who sm2';ow.id='owho';$('#ans').before(ow);const oWho=()=>{ow.innerHTML=at<w.length?`👉 <b>${esc(memName())}</b> 차례`:'모두 함께 완성!'};oWho();
  $('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;ac();
-  if(+b.dataset.i===at){b.disabled=true;b.classList.add('ok');if(big){b.textContent=(at+1)+'. '+w[at];const C=$('#chips');C.insertBefore(b,C.children[at]);$('#ans').innerHTML=`<span>${at+1} / ${w.length}</span>`}else{const s=document.createElement('span');s.textContent=w[at];$('#ans').appendChild(s)}const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,T.p.c,.15);ping(660+at*110);buzz(20);gRing(r.left+r.width/2,r.top+r.height/2,T.p.c,420);at++;gPulse(at/w.length*.6);gTip(at<w.length?'잘했어요! 다음은?':'');if(at===w.length)setTimeout(gateWin,400)}
+  if(+b.dataset.i===at){b.disabled=true;b.classList.add('ok');if(big){b.textContent=(at+1)+'. '+w[at];const C=$('#chips');C.insertBefore(b,C.children[at]);$('#ans').innerHTML=`<span>${at+1} / ${w.length}</span>`}else{const s=document.createElement('span');s.textContent=w[at];$('#ans').appendChild(s)}const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,T.p.c,.15);ping(660+at*110);buzz(20);gRing(r.left+r.width/2,r.top+r.height/2,T.p.c,420);at++;gPulse(at/w.length*.6);if(at<w.length){passTurn();gTip('잘했어요! 휴대폰을 다음 친구에게 건네요')}else gTip('');oWho();if(at===w.length)setTimeout(gateWin,400)}
   else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');buzz([60,40,60]);gShake(6);gTip('앗, 순서가 달라요. 다시 생각해 봐요')}});
  T.step=()=>{};
 }
@@ -1862,16 +1984,16 @@ function gRelay(T){
  gbody.innerHTML=`<div class="gd">${esc(T.g.d)}</div><div class="who" id="who"></div><button class="bread" id="bread" aria-label="빵 나누기"><svg viewBox="0 0 200 140" id="bsvg"></svg></button><div class="tm sm" id="rl"></div>`;
  const draw=()=>{let g='';for(let j=0;j<n;j++){const x=20+j*(160/n),w=160/n-4,gone=j<k;g+=`<rect x="${x.toFixed(1)}" y="${gone?100:30}" width="${w.toFixed(1)}" height="${gone?20:90}" rx="${Math.min(12,w/2).toFixed(1)}" fill="${gone?'#ffffff22':'#e8a24a'}" stroke="#8a4a10" stroke-width="2"/>`}
   $('#bsvg').innerHTML=`<path d="M10 70c0-40 40-55 90-55s90 15 90 55" fill="#f4c06f" opacity="${k<n?.35:0}"/>${g}`;
-  $('#who').textContent=k<n?`${k+1}번째 친구 차례`:'모두 나눴어요!';$('#rl').textContent=`${k} / ${n}`};
+  $('#who').textContent=k<n?`${memName()} 차례`:'모두 나눴어요!';$('#rl').textContent=`${k} / ${n}`};
  draw();gTip('감사한 것을 말하고 빵을 눌러요');
- $('#bread').addEventListener('click',e=>{if(lock||k>=n)return;ac();k++;draw();const bb=$('#bread');bb.classList.remove('pop');void bb.offsetWidth;bb.classList.add('pop');burst(e.clientX||W/2,e.clientY||H/2,'#ff9a1f',.35);for(let q=0;q<14;q++)add({k:'t',x:e.clientX||W/2,y:e.clientY||H/2,vx:R(-220,220),vy:R(-320,-80),dr:.97,g:600,l:1,m:1,z:R(6,12),r:0,vr:3,c:'#e8a24a'});gFloat('감사해요!',(e.clientX||W/2),(e.clientY||H/2)-40,30,'#ffd23f');gShake(5);ping(520+k*60);buzz([30,30,30]);gPulse(k/n*.7);
+ $('#bread').addEventListener('click',e=>{if(lock||k>=n)return;ac();k++;if(k<n)passTurn();draw();const bb=$('#bread');bb.classList.remove('pop');void bb.offsetWidth;bb.classList.add('pop');burst(e.clientX||W/2,e.clientY||H/2,'#ff9a1f',.35);for(let q=0;q<14;q++)add({k:'t',x:e.clientX||W/2,y:e.clientY||H/2,vx:R(-220,220),vy:R(-320,-80),dr:.97,g:600,l:1,m:1,z:R(6,12),r:0,vr:3,c:'#e8a24a'});gFloat('감사해요!',(e.clientX||W/2),(e.clientY||H/2)-40,30,'#ffd23f');gShake(5);ping(520+k*60);buzz([30,30,30]);gPulse(k/n*.7);
   if(k>=n){setTimeout(gateWin,300);return}lock=true;gTip('감사합니다! 휴대폰을 다음 친구에게 넘겨요');$('#bread').classList.add('wait');setTimeout(()=>{lock=false;$('#bread').classList.remove('wait');gTip('감사한 것을 말하고 빵을 눌러요')},1300)});
  T.step=()=>{};
 }
 
 /* 7. 빛 구슬 미로 */
 function gMaze(T){
- gbody.innerHTML=`<div class="gd">${esc(T.g.d)}</div><canvas id="mz"></canvas>`;
+ gbody.innerHTML=`<div class="gd">${esc(T.g.d)}</div><div class="who sm2" id="mwho"></div><canvas id="mz"></canvas>`;const MK=Math.min(memN(),3);let round=0;const mzWho=()=>{$('#mwho').innerHTML=`🌟 <b>${esc(memName())}</b> 차례 · ${round+1} / ${MK}`};mzWho();
  const cv=$('#mz'),g=cv.getContext('2d');let w=0,h=0;
  const fit=()=>{const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);w=r.width;h=r.height;cv.width=w*d;cv.height=h*d;g.setTransform(d,0,0,d,0,0)};
  fit();
@@ -1896,7 +2018,7 @@ function gMaze(T){
    let near=9;for(const [hx,hy] of holes){const dx=(hx-b.x)*w,dy=(hy-b.y)*h,dd=Math.hypot(dx,dy);near=Math.min(near,dd/(R0*s));if(dd<R0*s*2.2&&dd>1){const pull=(1-dd/(R0*s*2.2))*.22;b.vx+=dx/dd*pull*dt;b.vy+=dy/dd*pull*dt}}b.near=near;if(near<1.6&&Math.random()<dt*6)buzz(8);
    (b.tr||(b.tr=[])).push([b.x,b.y]);if(b.tr.length>16)b.tr.shift();gPulse(Math.min(.6,Math.hypot(b.vx,b.vy)*1.5));
    for(const [hx,hy] of holes){if(Math.hypot((b.x-hx)*w,(b.y-hy)*h)<R0*s*.8){b.fall=.7;tries++;buzz([120,40,120]);gShake(9);tone(110,0,.4,'sawtooth',.05);b.tr=[];gTip(isC(5)?'🌾 룻의 끝까지 함께! 빠진 자리 근처에서 다시 출발':'어둠에 빠졌어요! 다시 출발');break}}
-   if(Math.hypot((b.x-goal[0])*w,(b.y-goal[1])*h)<.08*s){const r=cv.getBoundingClientRect();burst(r.left+goal[0]*w,r.top+goal[1]*h,T.p.c,.5);gateWin();T.step=()=>{}}
+   if(Math.hypot((b.x-goal[0])*w,(b.y-goal[1])*h)<.08*s){const r=cv.getBoundingClientRect();burst(r.left+goal[0]*w,r.top+goal[1]*h,T.p.c,.5);if(++round<MK){passTurn();ping(1319);handOff('빛 구슬이 도착했어요! 다음 친구가 <b>새 미로</b>에 도전해요.',()=>{holes.forEach(q=>{q[0]=1-q[0]});b={x:start[0],y:start[1],vx:0,vy:0,fall:0};base=null;mzWho()})}else{gateWin();T.step=()=>{}}}
   }
   g.clearRect(0,0,w,h);
   const gg=g.createRadialGradient(goal[0]*w,goal[1]*h,0,goal[0]*w,goal[1]*h,.14*s);gg.addColorStop(0,'#fff');gg.addColorStop(.3,T.p.c);gg.addColorStop(1,'transparent');g.fillStyle=gg;g.beginPath();g.arc(goal[0]*w,goal[1]*h,.14*s,0,7);g.fill();
@@ -1942,15 +2064,19 @@ function closePass(){$('#pass').classList.remove('on');const f=passFresh;passFre
 
 /* ====== 완성 ====== */
 let finT=[];
+function T0fin(){const sc=document.querySelector('#fin .pscroll');if(sc){sc.classList.remove('on');void sc.offsetWidth;sc.classList.add('on')}}
+function finNotes(){$('#fnGold').innerHTML=st.gold?'<b>★ 숨은 황금 보석까지 찾았어요!</b><span>하늘 보물 창고를 연 멋진 조예요.</span>':'<b>✨ 숨은 황금 보석이 하나 더 있어요!</b><span>킹스랜드 어딘가에 황금 보석이 숨어 있어요.<br>조 선생님께 <q>황금 힌트 주세요!</q>라고 말해 보세요.</span>';
+ $('#fnGo').innerHTML=`<b>⛪ ${FIN_ROOM}로 이동해 주세요</b><span>조원 모두 함께 ${FIN_ROOM}로 모여요.<br>다른 조와 함께 킹스랜드 왕관을 완성해요!</span>`;
+ setTimeout(()=>$('#fnGold').classList.add('on'),900);setTimeout(()=>$('#fnGo').classList.add('on'),1700)}
 function finale(){
  finT.forEach(clearTimeout);finT=[];
  const f=$('#fin');f.classList.add('on');f.scrollTop=0;document.body.style.overflow='hidden';
  $('#rose2').innerHTML=crownSVG('f',()=>2,false);
- $('#lines').innerHTML=P.map(p=>`<div style="--c:${p.c}">${esc(p.t)}</div>`).join('');
+ $('#lines').innerHTML=P.map(p=>`<div style="--c:${p.c}"><i></i><span>${esc(p.t)}</span></div>`).join('');$('#fnGold').classList.remove('on');$('#fnGo').classList.remove('on');$('#fttl').classList.remove('on');T0fin();
  $('#amen').classList.remove('on');$('#stamp').classList.remove('on');$('#album').innerHTML='';
  const T=(fn,ms)=>finT.push(setTimeout(fn,ms));
  P.forEach((p,i)=>T(()=>{const el=$(`#rose2 .pt[data-i="${i}"]`);el.classList.remove('dim');const r=el.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,p.c,.35);$('#lines').children[i].classList.add('on');tone([523,587,659,698,784,880,988,1047][i],0,1.4,'triangle',.1)},700+i*1000));
- T(()=>{$('#rose2').innerHTML=crownSVG('f',()=>1,true);const r=$('#rose2').getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,'#ffd23f',1.5);chime();buzz([60,60,200]);$('#amen').classList.add('on');
+ T(()=>{$('#rose2').innerHTML=crownSVG('f',()=>1,true);const r=$('#rose2').getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,'#ffd23f',1.5);chime();buzz([60,60,200]);$('#amen').classList.add('on');$('#fttl').classList.add('on');finNotes();
   if(!st.fin){st.fin=true;const d=new Date();st.finAt=`${d.getMonth()+1}월 ${d.getDate()}일 ${d.getHours()}시 ${String(d.getMinutes()).padStart(2,'0')}분`;save()}
   $('#stamp').textContent=`${tName()} · ${st.finAt||''} 주기도문 완성! (힌트 ${hintsUsed()}번 사용)${st.gold?' ★ 황금 보석':''} 이 화면을 선생님께 보여 주세요.`;$('#stamp').classList.add('on');
   try{$('#album').innerHTML=Object.keys(photos).map(k=>`<img alt="우리 조 사진" src="${String(photos[k]).startsWith('data:image/jpeg')?photos[k]:''}">`).join('')}catch(e){}
@@ -2014,7 +2140,7 @@ addEventListener('hashchange',route);
 
 /* ====== 루프 ====== */
 let last=performance.now();
-function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;stepEnc(dt,now/1000);stepScan(now/1000);if(GT&&GT.step&&!GT.won){GT.t+=dt;GT.step(dt)}drawFx(dt);requestAnimationFrame(loop)}
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;stepEnc(dt,now/1000);stepScan(now/1000);if(GT&&GT.step&&!GT.won&&!GT.hold){GT.t+=dt;GT.step(dt)}drawFx(dt);requestAnimationFrame(loop)}
 render();requestAnimationFrame(loop);if(/[?&]stage/.test(location.search))stageOn();else{route();W3.init()}
 /* ====== 시작 로고 화면 ====== */
 (function(){
