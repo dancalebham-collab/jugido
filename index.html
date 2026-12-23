@@ -479,6 +479,7 @@ body.stage main,body.stage #splash{display:none!important}
 @keyframes pace{0%,100%{transform:translateX(-50%)}20%{transform:translateX(-90%)}25%{transform:translateX(-90%) translateY(-8px)}30%{transform:translateX(-90%)}55%{transform:translateX(-10%)}60%{transform:translateX(-10%) translateY(-8px)}65%{transform:translateX(-10%)}}
 #open.art .ocrown{top:60%;width:min(62vw,310px)}#open.art.s1 .ocrown{transform:translate(-50%,-50%) scale(1)}#open.art .oher{bottom:24%}
 #intro .hwk2{position:absolute;left:0;bottom:0;height:100%;will-change:transform}#intro .hwf{height:100%;aspect-ratio:.402;overflow:hidden;filter:drop-shadow(0 8px 14px #0008)}#intro .hwf img{height:100%;width:auto;display:block;will-change:transform}
+#intro .hwk2 .hfront{position:absolute;bottom:0;height:100%;opacity:0;transform-origin:50% 100%}#intro .hwk2 .hwf{transform-origin:50% 100%}#intro .hwk2.front .hfront{opacity:1;animation:hTin .26s .17s cubic-bezier(.2,.8,.3,1.2) both}#intro .hwk2.front .hwf{animation:hTout .17s ease-in forwards}@keyframes hTout{from{transform:scaleX(var(--d,1))}to{transform:scaleX(0)}}@keyframes hTin{from{transform:scale(0,var(--fs,1))}to{transform:scale(var(--fs,1))}}
 </style>
 </head>
 <body>
@@ -1402,24 +1403,25 @@ const STORY=[
  '안녕! 나는 왕의 소식을 전하는 <b>전령</b>이에요. 킹스랜드에 온 것을 환영해요!',
  '킹스랜드는 <b>왕이신 하나님</b>의 나라예요. 왕관 <b>"주기도문"</b>의 보석 여덟&nbsp;개가 킹스랜드 곳곳으로 흩어졌어요.',
  '보석마다 <b>예수님이 가르쳐 주신 기도, 주기도문</b>이 한 구절씩 새겨져 있어요.',
- '왕께서 여러분에게 <b>프레이 GO</b> 미션을 맡기셨어요! 수수께끼를 풀고, 보석을 찾아, 왕관을 다시 완성해 주세요.'];
+ '왕께서 여러분에게 <b>프레이&nbsp;GO</b> 미션을 맡기셨어요! 수수께끼를 풀고, 보석을 찾아, 왕관을 다시 완성해 주세요.'];
 let sIdx=0;
 function heraldSVG(){return `<svg viewBox="-40 -70 80 84">${charSVG(2,'#9a6bff').replace('fill="#7a5230"','fill="#5b3a8a"')}<g transform="translate(-20 -22)"><rect x="-6" y="-4" width="12" height="16" rx="2" fill="#f4ecd8" stroke="#a5916a"/><path d="M-4 0 H4 M-4 3 H4 M-4 6 H3" stroke="#a5916a" stroke-width=".8"/></g></svg>`}
 function openIntro(){openOpening(openTalk)}
 const HWK={src:'img/hwk.webp',n:12,asp:.402};
-function heraldWalk(box){const w=document.createElement('div');w.className='hwk2';w.innerHTML=`<div class="hwf"><img src="${HWK.src}" alt=""></div>`;box.appendChild(w);
+function heraldWalk(box){const w=document.createElement('div');w.className='hwk2';w.innerHTML=`<div class="hwf"><img src="${HWK.src}" alt=""></div><div class="ohi hfront"></div>`;box.appendChild(w);const hf=w.querySelector('.hfront');heraldFrames(hf);hf.classList.add('hfront');
  const img=w.querySelector('img'),fr=w.querySelector('.hwf');let x=null,dir=1,pause=.8,dist=0,last=0;
  img.onerror=()=>{w.remove();box.innerHTML='<div class="hwalk still"><div class="ohi"></div></div>';heraldFrames(box.querySelector('.ohi'))};
  const step=now=>{if(!w.isConnected)return;requestAnimationFrame(step);if(!$('#intro').classList.contains('on')){last=now;return}
   const dt=Math.min(.05,(now-(last||now))/1000);last=now;const bw=box.clientWidth,h=fr.clientHeight||300,fw=h*HWK.asp,lo=fw*.55,hi=Math.max(lo,bw-fw*.55);if(x==null)x=lo;
   const v=h*.36,stride=h*.42;
-  if(pause>0){pause-=dt;if(pause<=0&&(x>=hi-.5||x<=lo+.5)&&!w._turned){dir=x>=hi-.5?-1:1;w._turned=1}}
+  if(w._final){const cx=bw/2;if(Math.abs(x-cx)>2){pause=0;dir=x<cx?1:-1;x+=dir*Math.min(v*1.6*dt,Math.abs(cx-x));dist+=v*1.6*dt;w.classList.remove('front')}else{x=cx;w.classList.add('front')}}
+  else if(pause>0){w.classList.remove('front');pause-=dt;if(pause<=0&&(x>=hi-.5||x<=lo+.5)&&!w._turned){dir=x>=hi-.5?-1:1;w._turned=1}}
   else{x+=dir*v*dt;dist+=v*dt;w._turned=0;if(x>=hi){x=hi;pause=1.1}else if(x<=lo){x=lo;pause=1.1}}
-  const f=pause>0?0:Math.floor(dist/stride*HWK.n)%HWK.n;
-  w.style.transform=`translateX(${(x-fw/2).toFixed(1)}px)`;fr.style.transform=`scaleX(${dir})`;img.style.transform=`translateX(${(-f*100/HWK.n).toFixed(3)}%)`};
+  const f=pause>0?2:(2+Math.floor(dist/stride*HWK.n))%HWK.n;if(pause>0)dist=0;
+  w.style.transform=`translateX(${(x-fw/2).toFixed(1)}px)`;w.style.setProperty('--d',dir);hf.style.left=`${((fw-(hf.offsetWidth||fw))/2).toFixed(1)}px`;fr.style.transform=`scaleX(${dir})`;img.style.transform=`translateX(${(-f*100/HWK.n).toFixed(3)}%)`};
  requestAnimationFrame(step)}
 function openTalk(){sIdx=0;$('#iHer').innerHTML='';heraldWalk($('#iHer'));$('#iBg').innerHTML=bgOK.castle?`<img src="${OPEN_BG.castle}" alt="">`:castleSVG();introShow();$('#intro').classList.add('on')}
-function introShow(){$('#iTxt').innerHTML=STORY[sIdx].split(/(?<=[.!?])\s+/).map(x=>`<span class="sl">${x}</span>`).join('');$('#iNext').textContent=sIdx<STORY.length-1?'다음 ▶':'🙋 미션 수락!';$('#iDots').innerHTML=STORY.map((_,k)=>`<i class="${k===sIdx?'on':''}"></i>`).join('')}
+function introShow(){const hw=$('#iHer .hwk2');if(hw)hw._final=sIdx===STORY.length-1;$('#iTxt').innerHTML=STORY[sIdx].split(/(?<=[.!?])\s+/).map(x=>`<span class="sl">${x}</span>`).join('');$('#iNext').textContent=sIdx<STORY.length-1?'다음 ▶':'🙋 미션 수락!';$('#iDots').innerHTML=STORY.map((_,k)=>`<i class="${k===sIdx?'on':''}"></i>`).join('')}
 $('#iNext').addEventListener('click',()=>{ac();ping(988+sIdx*120);if(sIdx<STORY.length-1){sIdx++;introShow();return}
  $('#intro').classList.remove('on');st.intro=1;save();chime();burst(innerWidth/2,innerHeight*.5,'#ffd23f',.7);
  const next=()=>{if(st.char==null)openChars()};if(!st.tno)askTeam(next);else next()});
