@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#170b2a">
+<title>나의 말씀 · 키즈컴</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Nanum+Myeongjo:wght@700;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#170b2a;--card:#22113c;--ink:#f8f1ff;--mut:#c9b8e6;--gold:#ffd97a;--line:#4a3277}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;min-height:100dvh;background:radial-gradient(120% 60% at 50% 0,#3d1c68,transparent 70%) var(--bg);color:var(--ink);font:17px/1.65 "Gowun Dodum",system-ui,sans-serif;word-break:keep-all;overflow-wrap:break-word}
+main{max-width:460px;margin:auto;padding:calc(24px + env(safe-area-inset-top)) 20px calc(48px + env(safe-area-inset-bottom))}
+h1,h2{font-family:"Nanum Myeongjo",serif;font-weight:800;line-height:1.4;margin:0;text-wrap:balance}h1{font-size:28px}h2{font-size:20px}
+p{margin:0}.mut{color:var(--mut)}
+.intro{min-height:calc(100dvh - 100px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:22px}
+.env{border:0;padding:0;background:none;width:min(78vw,300px);cursor:pointer}
+.env svg{display:block;width:100%;filter:drop-shadow(0 18px 30px #0008)}
+.flap{transform-origin:150px 12px;transition:transform .7s ease}.open .flap{transform:scaleY(-.75)}
+.open .env{opacity:0;transition:opacity .4s .6s}
+button,.btn{font:inherit;color:inherit}
+.btn{display:flex;align-items:center;justify-content:center;min-height:52px;width:100%;padding:10px 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;text-decoration:none;text-align:center}
+.btn.main{background:var(--gold);border-color:var(--gold);color:#2b1645;font-weight:700}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#art{display:block;width:100%;height:auto;aspect-ratio:1080/2340;border-radius:18px;box-shadow:0 16px 50px #0009;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
+.stack{display:grid;gap:14px}.rise{animation:rise .9s ease both}@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+.note{margin-top:22px;padding-top:26px;border-top:1px solid var(--line)}
+textarea{width:100%;min-height:120px;border-radius:12px;border:1px solid var(--line);background:#120822;color:var(--ink);font:inherit;padding:14px;resize:vertical}
+small{font-size:15px;line-height:1.55;color:var(--mut);display:block}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<section class="intro" id="intro" hidden>
+  <h1><span class="yr"></span>년,<br>나에게 주신 말씀</h1>
+  <button class="env" id="envb" aria-label="말씀 열기"><svg viewBox="0 0 300 210" aria-hidden="true"><rect x="2" y="10" width="296" height="196" rx="12" fill="#f4e6c8"/><path d="M4 202 120 105M296 202 180 105" stroke="#cdb684" stroke-width="3"/><path class="flap" d="M6 12H294L150 128Z" fill="#e8d3a4" stroke="#cdb684" stroke-width="3" stroke-linejoin="round"/><circle cx="150" cy="122" r="25" fill="#a8324e"/><path d="M150 107v30M140 117h20" stroke="#ffe9b8" stroke-width="4" stroke-linecap="round"/></svg></button>
+  <p class="mut">잠시 기도한 뒤<br>봉투를 눌러 열어 주세요.</p>
+</section>
+<section class="intro" id="empty" hidden>
+  <h1>말씀 카드의 QR을<br>찍어 주세요</h1><p class="mut">카드를 찍으면 나의 말씀이 열리고,<br>다음부터는 이 주소에서도 바로 볼 수 있어요.</p>
+</section>
+<section class="stack" id="word" hidden>
+  <img id="art" width="1080" height="2340">
+  <button class="btn main" id="save">그림 저장하기</button>
+  <small>저장이 안 되면 그림을 길게 눌러 저장하거나, 카카오톡에서 열었다면 Safari나 Chrome으로 다시 열어 주세요.</small>
+  <button class="btn" id="keep" hidden>이 말씀을 내 말씀으로 바꾸기</button>
+  <a class="btn" id="mine" hidden>내 말씀으로 돌아가기</a>
+  <div class="note stack"><h2 id="q"></h2>
+    <textarea id="memo" aria-labelledby="q" placeholder="한 줄로 적어 보세요"></textarea>
+    <small id="st" aria-live="polite">적은 내용은 이 휴대폰에만 저장돼요.</small></div>
+</section>
+</main>
+<script src="verses.js"></script>
+<script>
+const $=i=>document.getElementById(i),mem={};
+const get=k=>{try{return localStorage.getItem(k)}catch(e){return mem[k]||null}},set=(k,v)=>{mem[k]=v;try{localStorage.setItem(k,v);return true}catch(e){return false}};
+const KEY='kidscom-word-'+YEAR,find=id=>VERSES.find(v=>v.id===id);
+document.querySelector('.yr').textContent=YEAR;
+const asked=find(new URLSearchParams(location.search).get('w')),saved=find(get(KEY)),v=asked||saved;
+let file=null;
+function show(){
+  $('intro').hidden=true;$('word').hidden=false;$('word').classList.add('rise');scrollTo(0,0);
+  if(!get(KEY))set(KEY,v.id);
+  const other=get(KEY)!==v.id;$('keep').hidden=$('mine').hidden=!other;$('mine').href='?w='+get(KEY);
+}
+if(!v)$('empty').hidden=false;
+else{
+  const src='img/'+v.id+'.jpg',name='my-word-'+YEAR+'-'+v.id+'.jpg';
+  $('art').src=src;$('art').alt=v.ref+' '+v.text;$('q').textContent=v.q;
+  fetch(src).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>file=new File([b],name,{type:'image/jpeg'})).catch(()=>{});
+  if(saved)show();else $('intro').hidden=false;
+  $('envb').onclick=()=>{$('intro').classList.add('open');setTimeout(show,matchMedia('(prefers-reduced-motion:reduce)').matches?0:1000)};
+  $('save').onclick=async()=>{
+    // 휴대폰은 공유 창의 '이미지 저장'이 사진첩으로 바로 들어간다
+    if(file&&matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[file]})){
+      try{await navigator.share({files:[file]});return}catch(e){if(e.name==='AbortError')return}
+    }
+    const a=document.createElement('a');a.href=src;a.download=name;document.body.append(a);a.click();a.remove();
+  };
+  $('keep').onclick=()=>{set(KEY,v.id);show()};
+  const mk=KEY+'-memo-'+v.id;$('memo').value=get(mk)||'';
+  $('memo').oninput=()=>{$('st').textContent=set(mk,$('memo').value)?'저장됐어요. 적은 내용은 이 휴대폰에만 남아요.':'이 브라우저에서는 저장할 수 없어요.'};
+}
+</script></body></html>

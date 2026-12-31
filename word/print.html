@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>말씀 카드 인쇄 · 키즈컴</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Nanum+Myeongjo:wght@700;800&display=swap">
+<style>
+@page{size:A4;margin:0}*{box-sizing:border-box}
+body{margin:0;background:#ddd6e6;color:#2b1645;font-family:"Gowun Dodum",sans-serif;word-break:keep-all;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.bar{max-width:210mm;margin:auto;padding:20px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.bar button{font:inherit;font-size:17px;min-height:48px;padding:8px 22px;border:0;border-radius:10px;background:#3d1c68;color:#fff;cursor:pointer}
+.page{width:210mm;height:296mm;margin:0 auto 20px;padding:12mm 10mm;background:#fff;display:grid;grid-template:repeat(4,68mm)/repeat(2,95mm);break-after:page;overflow:hidden}
+.page:last-child{break-after:auto}
+.c{border:.2mm dashed #b9adc9;padding:4mm;display:grid;grid-template-columns:28mm 1fr;gap:4mm}
+.c>img{width:28mm;height:60mm;object-fit:cover;border-radius:2mm}
+.t{display:flex;flex-direction:column;min-width:0;height:60mm}.t p{margin:0;font:700 9.6pt/1.55 "Nanum Myeongjo",serif}.t p.l{font-size:8.3pt;line-height:1.5}
+.t b{font:800 9.5pt/1.4 "Nanum Myeongjo",serif;color:#8a4a1c;margin-top:1.5mm}
+.q{margin-top:auto;display:flex;align-items:flex-end;gap:2.5mm;font-size:7.5pt;line-height:1.45}.q svg{width:19mm;height:19mm;flex:none;display:block}
+@media print{body{background:#fff}.bar{display:none}.page{margin:0}}
+</style></head><body>
+<div class="bar"><span>A4 3장, 카드 24장이에요. 배율 100%, 컬러로 인쇄한 뒤 점선을 따라 잘라 주세요.</span><button onclick="print()">인쇄하기</button></div>
+<div id="g"></div>
+<script src="../lib/qrcode.js"></script><script src="verses.js"></script>
+<script>
+const base=/^https:/.test(location.protocol)?new URL('./',location.href).href:'https://dancalebham-collab.github.io/jugido/word/';
+let h='';
+for(let i=0;i<VERSES.length;i+=8)h+='<div class="page">'+VERSES.slice(i,i+8).map(v=>{const q=qrcode(0,'M');q.addData(base+'?w='+v.id);q.make();
+return `<div class="c"><img src="thumb/${v.id}.jpg" alt=""><div class="t"><p class="${v.text.length>85?'l':''}">${v.text}</p><b>${v.ref}</b><div class="q">${q.createSvgTag({cellSize:4,margin:8,scalable:true})}<span>QR을 찍으면<br>말씀 그림을<br>저장할 수 있어요</span></div></div></div>`}).join('')+'</div>';
+document.getElementById('g').innerHTML=h;
+</script></body></html>
